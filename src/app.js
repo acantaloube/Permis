@@ -4,7 +4,7 @@
  * Exam mode: one "fiche" = a verification (VI/VE) + its linked road-safety question + a first-aid question.
  */
 import { shuffle, pick } from './deck.js';
-import { gradeAnswer } from './grading.js';
+import { gradeAnswer, MAX_ANSWER } from './grading.js';
 import * as progress from './progress.js';
 
 const CATS = {
@@ -213,9 +213,9 @@ function answerBlock(note = '') {
     ${note ? `<p class="notice">${esc(note)}</p>` : ''}
     <form class="answer" id="answerForm" autocomplete="off">
       <label class="sr-only" for="answerInput">Votre réponse</label>
-      <textarea id="answerInput" rows="3" placeholder="Répondez comme à l'examen, avec vos propres mots…"></textarea>
+      <textarea id="answerInput" rows="3" maxlength="${MAX_ANSWER}" placeholder="Répondez comme à l'examen, avec vos propres mots…"></textarea>
       <div class="answer-row">
-        <span class="muted small kbd-hint">Entrée pour valider · Maj + Entrée pour aller à la ligne</span>
+        <span class="muted small answer-note"><span class="kbd-hint">Entrée pour valider · </span>Réponse analysée par l'IA Gemini (Google)</span>
         <button class="btn btn-primary" type="submit" id="submitBtn">Vérifier</button>
       </div>
     </form>`;

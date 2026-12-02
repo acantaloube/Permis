@@ -5,4 +5,7 @@
 
 [functions]
   directory = "netlify/functions"
+  # Bundle the question bank into the function (it reads questions server-side)
+  node_bundler = "esbuild"
+  included_files = ["data/questions.json"]
 
