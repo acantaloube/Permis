@@ -2,75 +2,79 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Révision Permis – Saisie libre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Permis B · Vérifications</title>
+  <meta name="description" content="Révisez les vérifications intérieures et extérieures, la sécurité routière et les premiers secours du permis B, avec des vues 3D interactives.">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232c5cf6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="src/app.js"></script>
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <div class="header-content">
-        <h1>Révision Permis B</h1>
-        <p class="subtitle">Saisie libre – Conditions d'examen réelles</p>
-        <div class="filters">
-          <button type="button" class="filter-btn active" data-category="all">Toutes</button>
-          <button type="button" class="filter-btn" data-category="VI">VI</button>
-          <button type="button" class="filter-btn" data-category="VE">VE</button>
-          <button type="button" class="filter-btn" data-category="QSER">Sécurité</button>
-          <button type="button" class="filter-btn" data-category="secours">Secours</button>
-        </div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Permis B — accueil">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">Permis B<span class="brand-sub"> · Vérifications</span></span>
+      </a>
+      <div class="segmented" id="modeSwitch" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" data-mode="practice" aria-selected="true">Entraînement</button>
+        <button type="button" role="tab" data-mode="exam" aria-selected="false">Examen<span class="seg-long"> blanc</span></button>
       </div>
+      <button type="button" class="icon-btn" id="statsBtn" aria-label="Ma progression" title="Ma progression">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </button>
     </header>
 
-    <main class="main">
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 0</span>
-      </div>
+    <div class="subbar" id="subbar">
+      <nav class="filters" id="filters" aria-label="Catégories"></nav>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
 
-      <article class="question-card" id="questionCard">
-        <span class="category-badge" id="categoryBadge">VI</span>
-        <h2 class="question-text" id="questionText">Chargement…</h2>
-        <form class="answer-form" id="answerForm">
-          <label for="answerInput">Votre réponse (saisie libre)</label>
-          <textarea
-            id="answerInput"
-            placeholder="Tapez votre réponse comme à l'examen…"
-            rows="4"
-            autocomplete="off"
-          ></textarea>
-          <button type="submit" class="submit-btn" id="submitBtn">
-            Vérifier ma réponse
-          </button>
-        </form>
+    <main class="stage" id="stage">
+      <article class="card card-skeleton" aria-busy="true">
+        <div class="sk sk-tag"></div>
+        <div class="sk sk-title"></div>
+        <div class="sk sk-title short"></div>
       </article>
-
-      <section class="feedback" id="feedback" aria-live="polite">
-        <div class="feedback-content" id="feedbackContent"></div>
-      </section>
-
-      <nav class="nav-buttons">
-        <button type="button" class="nav-btn prev" id="prevBtn" disabled>
-          ← Précédent
-        </button>
-        <button type="button" class="nav-btn next" id="nextBtn">
-          Suivant →
-        </button>
-      </nav>
-
-      <button type="button" class="random-btn" id="randomBtn" title="Question aléatoire">
-        🎲 Aléatoire
-      </button>
     </main>
 
-    <footer class="app-footer">
-      v1.0.4 — Dernière mise à jour : 18 février 2025
+    <footer class="footer">
+      <span>Banque officielle des vérifications du permis B</span>
+      <span class="footer-sep">·</span>
+      <span>v2.0 — décembre 2026</span>
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <dialog class="sheet" id="statsDialog" aria-labelledby="statsTitle">
+    <form method="dialog" class="sheet-inner">
+      <header class="sheet-head">
+        <h2 id="statsTitle">Ma progression</h2>
+        <button class="icon-btn" value="close" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div id="statsBody"></div>
+      <footer class="sheet-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetProgress">Réinitialiser</button>
+        <span class="muted small">Enregistré sur cet appareil uniquement.</span>
+      </footer>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Cette application nécessite JavaScript.</p></noscript>
 </body>
 </html>
