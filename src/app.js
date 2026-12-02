@@ -39,6 +39,21 @@ const ICON = {
   shuffle: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
 };
 
+const TIRE_ANOMALIES = {
+  hernie: {
+    name: 'hernie (bosse) sur le flanc',
+    detail: "Une hernie révèle une rupture de la structure interne du pneu : risque d'éclatement. On ne roule pas avec, le pneu doit être remplacé.",
+  },
+  coupure: {
+    name: 'entaille sur le flanc',
+    detail: 'Une coupure profonde peut atteindre la carcasse (on voit parfois les fils). Le pneu doit être contrôlé par un professionnel et, le plus souvent, remplacé.',
+  },
+  craquelures: {
+    name: 'craquelures sur le flanc',
+    detail: 'Des craquelures indiquent un caoutchouc vieilli ou desséché (pneu ancien, exposé au soleil, roulé sous-gonflé). Le pneu doit être remplacé.',
+  },
+};
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -157,12 +172,14 @@ function examStepper() {
 
 function kindOf(q) {
   if (!q.interaction) return 'text';
-  return q.interaction.mode === 'place' ? 'place' : '3d';
+  if (q.interaction.mode === 'place') return 'place';
+  if (q.interaction.mode === 'inspect') return 'inspect';
+  return '3d';
 }
 
 function renderQuestion(q, ctx) {
   const kind = kindOf(q);
-  const a = (app.attempt = { q, kind, step: 0, checked: new Set(), mistakes: 0, hint: false, done: false, result: null });
+  const a = (app.attempt = { q, kind, step: 0, checked: new Set(), mistakes: 0, hint: false, done: false, result: null, inspecting: null });
   const cat = CATS[q.category];
   stage.innerHTML = `
     ${ctx.header || ''}
@@ -247,6 +264,13 @@ function renderActions() {
       <button type="button" class="btn btn-ghost" data-act="reveal">Voir la réponse</button>
       <span class="spacer"></span>
       <button type="button" class="btn btn-primary" data-act="validate">Valider l'emplacement</button>`;
+  } else if (a.kind === 'inspect' && a.inspecting) {
+    box.innerHTML = `
+      <button type="button" class="btn btn-ghost" data-act="hint"${a.hint ? ' disabled' : ''}>Indice</button>
+      <button type="button" class="btn btn-ghost" data-act="reveal">Voir la réponse</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost btn-verdict" data-act="diag-ok">✓ Bon état</button>
+      <button type="button" class="btn btn-primary" data-act="diag-bad">Anomalie à signaler</button>`;
   } else {
     box.innerHTML = `
       <button type="button" class="btn btn-ghost" data-act="hint"${a.hint ? ' disabled' : ''}>Indice</button>
@@ -346,6 +370,10 @@ function updateTask(text, tone = '') {
   if (a.done) {
     tone = a.result.status;
     msg = text || (a.result.status === 'error' ? 'Réponse affichée en vert dans la vue' : 'Vous pouvez continuer à explorer la scène');
+  } else if (a.kind === 'inspect') {
+    const p = a.inspecting && viewer?.def?.parts[a.inspecting];
+    msg ||= p ? `${p.label} — quel est l'état du flanc ?` : a.q.interaction.prompt;
+    if (p) meta = 'Zoomez pour bien voir';
   } else if (a.kind === 'place') {
     msg ||= a.q.interaction.prompt;
     const d = viewer?.def?.state?.distance;
@@ -363,7 +391,8 @@ function updateTask(text, tone = '') {
 
 function onPick({ partId, part, message, state }) {
   const a = app.attempt;
-  if (!a || (a.kind !== '3d' && a.kind !== 'place') || !partId) return;
+  if (!a || a.kind === 'text' || !partId) return;
+  if (a.kind === 'inspect') return onInspectPick(a, partId, part);
   const label = message ? `${part.label} · ${message}` : part.label;
   if (a.done || a.kind === 'place') {
     viewer.showTip(partId, label, 'info');
@@ -409,6 +438,50 @@ function onPick({ partId, part, message, state }) {
   updateTask(`Non, c'est : ${part.label.charAt(0).toLowerCase()}${part.label.slice(1)}. Réessayez.`, 'bad');
 }
 
+// ------------------------------------------------------------------ tyre inspection
+function tireState(id) {
+  return viewer?.def?.state?.tires?.[id] || { anomaly: null };
+}
+
+function tireText(id) {
+  const st = tireState(id);
+  return st.anomaly ? TIRE_ANOMALIES[st.anomaly].name : 'flanc en bon état';
+}
+
+function inspectTire(a, id) {
+  a.inspecting = id;
+  viewer.noHover = id;
+  viewer.focus(id, { tight: true });
+  renderActions();
+  updateTask(undefined, 'progress');
+}
+
+function onInspectPick(a, partId, part) {
+  const isTire = a.q.interaction.targets.includes(partId);
+  if (a.done) {
+    viewer.showTip(partId, isTire ? `${part.label} · ${tireText(partId)}` : part.label, 'info', 3500);
+    return;
+  }
+  if (!isTire) {
+    viewer.showTip(partId, part.label, 'info');
+    updateTask('Choisissez un pneu pour examiner son flanc');
+    return;
+  }
+  viewer.showTip(partId, part.label, 'info', 1800);
+  inspectTire(a, partId);
+}
+
+function diagnose(verdict) {
+  const a = app.attempt;
+  if (!a || a.done || a.kind !== 'inspect' || !a.inspecting) return;
+  const { anomaly } = tireState(a.inspecting);
+  const correct = (verdict === 'bad') === !!anomaly;
+  const status = correct ? (a.hint ? 'partial' : 'success') : 'error';
+  viewer.noHover = null;
+  viewer.showTip(a.inspecting, `${viewer.def.parts[a.inspecting].label} · ${tireText(a.inspecting)}`, correct ? 'correct' : 'wrong', 5000);
+  finish(a, { status, tire: a.inspecting, anomaly, verdict, hint: a.hint });
+}
+
 function onDrag(state, end) {
   const a = app.attempt;
   if (!a || a.kind !== 'place' || a.done) return;
@@ -435,6 +508,14 @@ function reveal() {
     viewer.def.drag.move({ x: s.triangleX + s.distance - 30 });
     viewer.focus('triangle');
     return finish(a, { status: 'error', revealed: true, distance: null });
+  }
+  if (a.kind === 'inspect') {
+    const tires = a.q.interaction.targets;
+    const id = a.inspecting || tires.find((t) => tireState(t).anomaly) || tires[0];
+    viewer.noHover = null;
+    viewer.focus(id, { tight: true });
+    viewer.showTip(id, `${viewer.def.parts[id].label} · ${tireText(id)}`, 'correct', 5000);
+    return finish(a, { status: 'error', revealed: true, tire: id, anomaly: tireState(id).anomaly });
   }
   const remaining = steps(a)
     .slice(a.step)
@@ -477,6 +558,14 @@ function finish(a, result) {
 function feedbackCopy(a) {
   const r = a.result;
   const s = r.status;
+  if (a.kind === 'inspect') {
+    const p = viewer?.def?.parts[r.tire];
+    const what = `${p ? p.label : 'Ce pneu'} : ${r.anomaly ? `${TIRE_ANOMALIES[r.anomaly].name} — à signaler` : 'flanc en bon état'}.`;
+    const detail = r.anomaly ? TIRE_ANOMALIES[r.anomaly].detail : null;
+    if (r.revealed) return { title: 'Voici la réponse', sub: what, detail };
+    if (s === 'error') return { title: r.anomaly ? 'Anomalie non repérée' : 'Ce pneu était en bon état', sub: what, detail };
+    return { title: 'Bon diagnostic', sub: r.hint ? `${what} (avec un indice)` : what, detail };
+  }
   if (r.revealed) return { title: 'Voici la réponse', sub: 'Elle sera reproposée dans « À revoir ».' };
   if (a.kind === '3d') {
     if (s === 'success') return { title: 'Bien vu !', sub: 'Trouvé du premier coup.' };
@@ -518,6 +607,7 @@ function renderFeedback(a) {
       </div>
       ${r.comment ? `<p class="fb-comment">${esc(r.comment)}</p>` : ''}
       ${chips}
+      ${copy.detail ? `<div class="fb-block fb-anomaly"><span class="fb-label">Anomalie constatée</span><p>${esc(copy.detail)}</p></div>` : ''}
       <div class="fb-block"><span class="fb-label">Réponse attendue</span><p>${esc(q.expectedAnswer)}</p></div>
       ${q.explain ? `<div class="fb-block fb-explain"><span class="fb-label">À retenir</span><p>${esc(q.explain)}</p></div>` : ''}
     </div>`;
@@ -690,6 +780,10 @@ function bindChrome() {
         return showHint();
       case 'reveal':
         return reveal();
+      case 'diag-ok':
+        return diagnose('ok');
+      case 'diag-bad':
+        return diagnose('bad');
       case 'validate':
         return validatePlacement();
       case 'linked':

@@ -273,6 +273,7 @@ export class Viewer {
     def.reset?.();
     this.highlights.clear();
     this.hovered = null;
+    this.noHover = null;
     this.tip = null;
     this.tipEl.classList.remove('show');
     this.measureEl.classList.remove('show');
@@ -392,7 +393,7 @@ export class Viewer {
   }
 
   /** Smoothly frames one or several parts. */
-  focus(ids) {
+  focus(ids, { tight = false } = {}) {
     const list = Array.isArray(ids) ? ids : [ids];
     const box = new THREE.Box3();
     list.forEach((id) => {
@@ -408,7 +409,9 @@ export class Viewer {
         ? hinted.reduce((acc, d) => acc.add(new THREE.Vector3(...d).normalize()), new THREE.Vector3()).normalize()
         : this.camera.position.clone().sub(this.orbit.target).normalize();
       if (dir.lengthSq() < 0.01) dir.copy(this.camera.position).sub(this.orbit.target).normalize();
-      const fit = (Math.max(size, 0.6) / 2 / Math.tan((this.camera.fov * DEG) / 2)) * 1.8;
+      const fit = tight
+        ? (size / 2 / Math.tan((this.camera.fov * DEG) / 2)) * 1.05
+        : (Math.max(size, 0.6) / 2 / Math.tan((this.camera.fov * DEG) / 2)) * 1.8;
       const d = clamp(fit, this.orbit.minDistance, this.orbit.maxDistance);
       const pos = c.clone().add(dir.multiplyScalar(d));
       if (pos.y < 0.4) pos.y = 0.4;
@@ -607,7 +610,7 @@ export class Viewer {
     const pulse = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(this.time * 6));
     for (const p of Object.values(this.def.parts)) {
       let kind = this.highlights.get(p.id) || null;
-      if (!kind && this.hovered === p.id && this.def.drag?.part !== p.id) kind = 'hover';
+      if (!kind && this.hovered === p.id && this.def.drag?.part !== p.id && this.noHover !== p.id) kind = 'hover';
       if (kind === p._kind && kind !== 'reveal') continue;
       p._kind = kind;
       for (const m of p.materials) {

@@ -837,6 +837,12 @@ body[data-mode='exam'] .filters {
   margin: 2px 0 0;
   font-size: 15px;
 }
+.fb-anomaly {
+  background: var(--warn-weak);
+}
+.fb-anomaly .fb-label {
+  color: var(--warn);
+}
 .fb-explain {
   background: transparent;
   border: 1px solid var(--border);
