@@ -1,11 +1,16 @@
 import * as THREE from 'three';
 import { std, ground, rbox, add, glow, COLORS as C } from '../kit.js';
 import { createCar } from '../car.js';
+import { randomInt } from '../../deck.js';
+
+const ANOMALIES = ['hernie', 'coupure', 'craquelures'];
+const ANOMALY_RATE = 0.4; // probabilité qu'un pneu présente une anomalie du flanc
+const rand = () => randomInt(1_000_000) / 1_000_000;
 
 /** Car parked along a curb (curb on the right = +Z, as in France). */
 export default function build() {
   const root = new THREE.Group();
-  const state = { blinking: new Set() };
+  const state = { blinking: new Set(), tires: {} };
 
   // Ground: road, curb, sidewalk
   add(root, new THREE.PlaneGeometry(60, 30), ground(0xd0cdc6), [0, 0, -12], [-Math.PI / 2, 0, 0], { cast: false });
@@ -20,6 +25,48 @@ export default function build() {
   root.add(car.group);
 
   const T = car.refs;
+
+  // ---- Anomalies du flanc, pré-construites sur chaque pneu puis tirées au sort à chaque question
+  const tireSides = { tireFL: ['FL', -1], tireFR: ['FR', 1], tireRL: ['RL', -1], tireRR: ['RR', 1] };
+  const anomalyMeshes = {};
+  for (const [id, [key, side]] of Object.entries(tireSides)) {
+    const holder = new THREE.Group();
+    T.tires[key].add(holder);
+    const make = (kind) => {
+      const g = new THREE.Group();
+      g.visible = false;
+      holder.add(g);
+      if (kind === 'hernie') {
+        const m = add(g, new THREE.SphereGeometry(0.05, 24, 16), std(0x2b2e32, { roughness: 0.85 }), [0.275, 0, side * 0.117]);
+        m.scale.set(0.95, 1.15, 0.45);
+      } else if (kind === 'coupure') {
+        add(g, rbox(0.1, 0.013, 0.012, 0.004), std(0x060606, { roughness: 1 }), [0.27, 0, side * 0.122], [0, 0, 0.35]);
+        add(g, new THREE.BoxGeometry(0.07, 0.004, 0.013), std(0x9c8f7a, { roughness: 0.9 }), [0.27, 0, side * 0.122], [0, 0, 0.35]);
+      } else {
+        const crack = std(0x8a8d92, { roughness: 1 });
+        for (let i = 0; i < 9; i++) {
+          const r = 0.235 + (i % 3) * 0.032;
+          const a = (i - 4) * 0.07;
+          add(g, new THREE.BoxGeometry(0.03 + (i % 4) * 0.008, 0.004, 0.012), crack, [Math.cos(a) * r, Math.sin(a) * r, side * 0.121], [0, 0, a + 1.2 + (i % 2) * 0.9]);
+        }
+      }
+      return g;
+    };
+    anomalyMeshes[id] = Object.fromEntries(ANOMALIES.map((k) => [k, make(k)]));
+  }
+
+  const randomizeTires = () => {
+    for (const id of Object.keys(tireSides)) {
+      const anomaly = rand() < ANOMALY_RATE ? ANOMALIES[randomInt(ANOMALIES.length)] : null;
+      state.tires[id] = { anomaly };
+      for (const [k, g] of Object.entries(anomalyMeshes[id])) {
+        g.visible = k === anomaly;
+        // position aléatoire sur le flanc, en évitant la zone écrasée contre le sol
+        if (g.visible) g.rotation.z = (-60 + rand() * 300) * (Math.PI / 180);
+      }
+    }
+  };
+
   const parts = {
     tireFL: { label: 'Pneumatique avant gauche', objects: [T.tires.FL] },
     tireFR: { label: 'Pneumatique avant droit', objects: [T.tires.FR] },
@@ -81,13 +128,14 @@ export default function build() {
       position: [4.6, 1.9, 5.3],
       target: [0, 0.62, 0.3],
       fov: 30,
-      minDistance: 2.2,
+      minDistance: 1.0,
       maxDistance: 11,
       maxPolarAngle: 1.47,
     },
     env: { fog: [13, 30], light: [5, 9, 4], shadowBox: 4.5, shadows: true, envIntensity: 0.75 },
     reset() {
       state.blinking.clear();
+      randomizeTires();
     },
     update(t) {
       const on = Math.sin(t * Math.PI * 3) > 0;

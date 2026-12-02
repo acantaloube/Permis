@@ -178,17 +178,15 @@
       "explain": "On recherche coupures, hernies (bosses) ou craquelures sur le flanc. Toute anomalie doit être signalée : un flanc abîmé peut provoquer un éclatement.",
       "interaction": {
         "scene": "exterior",
-        "steps": [
-          {
-            "targets": [
-              "tireFL",
-              "tireFR",
-              "tireRL",
-              "tireRR"
-            ]
-          }
+        "mode": "inspect",
+        "targets": [
+          "tireFL",
+          "tireFR",
+          "tireRL",
+          "tireRR"
         ],
-        "hint": "Le flanc, c'est la face latérale du pneu, entre la jante et la bande de roulement."
+        "prompt": "Choisissez un pneu et examinez son flanc",
+        "hint": "Zoomez sur le flanc : une bosse (hernie), une entaille ou des craquelures sont des anomalies à signaler. Un flanc lisse et régulier est en bon état."
       },
       "fiche": 4
     },
