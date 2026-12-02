@@ -1,6 +1,7 @@
-# Révision Permis B – Saisie libre
+# Révision Permis B – Vérifications en 3D
 
-Application de révision des vérifications du permis de conduire (banque officielle DSR/BRPCE) avec **saisie libre** et **analyse sémantique** des réponses, pour s'entraîner dans des conditions proches de l'examen.
+Application de révision des vérifications du permis B (banque officielle : vérifications intérieures/extérieures, questions de sécurité routière et premiers secours).
+Les vérifications « Montrez… / Actionnez… / Vérifiez… » se font **directement dans des scènes 3D interactives** ; les autres questions se font en **saisie libre** avec analyse sémantique, comme à l'examen.
 
 ## Sommaire
 
@@ -16,26 +17,32 @@ Application de révision des vérifications du permis de conduire (banque offici
 
 ## Fonctionnement
 
-- **Pas de QCM** : vous répondez en saisie libre, comme à l'examen.
-- **Analyse IA (Gemini)** : en production sur Netlify, les réponses sont analysées par l'API Gemini pour une évaluation contextuelle.
-- **Fallback automatique** : si Gemini est indisponible (quota, erreur), l'app utilise l'analyse par mots-clés. L'app reste utilisable à 100 %.
-- **Indicateur de source** : le feedback indique « Analyse IA » ou « Mots-clés » selon la méthode utilisée.
+- **Ordre vraiment aléatoire par défaut** : à chaque ouverture (et à chaque changement de filtre), la série est mélangée avec un Fisher–Yates alimenté par `crypto.getRandomValues` (sans biais). Toutes les questions passent une fois avant de recommencer.
+- **Vérifications en 3D** : les 15 vérifications VI/VE se répondent en montrant ou en actionnant l'élément dans la scène (habitacle, compartiment moteur, extérieur du véhicule). Une erreur affiche ce que vous avez réellement touché, pour apprendre en explorant.
+- **Saisie libre** pour la sécurité routière et les premiers secours, analysée par Gemini en production, avec repli automatique sur une analyse par mots-clés tolérante (accents, pluriels, fautes de frappe).
+- **Examen blanc** : une fiche tirée au sort = une vérification + la question de sécurité routière liée + une question de premiers secours, notée sur 3.
 
 ## Fonctionnalités
 
 | Fonctionnalité | Description |
 |----------------|-------------|
-| Filtres par catégorie | VI, VE, Sécurité, Secours |
-| Saisie libre | Réponse comme à l'examen, pas de QCM |
-| Analyse Gemini | Évaluation contextuelle (contexte, reformulation) |
-| Analyse mots-clés | Fallback si Gemini échoue |
-| Indicateur source | Badge « Analyse IA » ou « Mots-clés » dans le feedback |
-| Loading state | Bouton « Vérification… » pendant l'appel API |
-| Questions avec images | Zones cliquables pour les vérifications (voir `data/images-config.json`) |
+| Scène habitacle | Vue conducteur : molette de réglage des feux, commodos, essuie-glaces animés, rétroviseur jour/nuit, boîte à gants (gilet, carte grise), combiné avec voyants, dégivrage, feux de détresse… |
+| Scène moteur | Capot ouvert : lave-glace, liquide de refroidissement et de frein (repères MINI/MAXI), jauge et bouchon d'huile, batterie… |
+| Scène extérieur | Véhicule garé le long d'un trottoir : pneus, plaques, clignotants côté trottoir / côté chaussée, feux… |
+| Scène route | Placement du triangle de pré-signalisation par glisser-déposer, avec mesure de distance |
+| Tâches en plusieurs étapes | Ex. « Actionnez le dégivrage **puis** montrez le voyant », « Montrez les **deux** plaques » |
+| Indice / Voir la réponse | L'indice guide sans donner la réponse ; la réponse est mise en évidence dans la scène |
+| À retenir | Une courte explication après chaque question |
+| Progression | Résultats enregistrés sur l'appareil (localStorage), filtre « À revoir », statistiques par catégorie |
+| Filtres | Toutes, Intérieur, Extérieur, Sécurité, Secours, Vues 3D, À revoir |
+| Thème | Clair / sombre automatique, responsive mobile (glisser, pincer, boutons de zoom) |
+| Raccourcis | `Entrée` valider · `Maj+Entrée` retour à la ligne · `→` ou `N` question suivante · `H` indice |
 
 ---
 
 ## Lancement
+
+Site 100 % statique, **sans étape de build** (Three.js est chargé à la demande depuis jsDelivr via une import map).
 
 ```bash
 npm start
@@ -43,7 +50,10 @@ npm start
 
 Puis ouvrez [http://localhost:3000](http://localhost:3000).
 
-> **Note** : En local, la fonction Netlify (`/.netlify/functions/analyze-gemini`) n'est pas disponible. L'app utilisera toujours l'analyse par **mots-clés**. Pour tester Gemini, déployez sur Netlify.
+- `?q=05-vi` ouvre directement une question (pratique pour tester une scène).
+- `?mode=exam` ouvre directement l'examen blanc.
+
+> **Note** : En local, la fonction Netlify (`/.netlify/functions/analyze-gemini`) n'est pas disponible. L'app utilisera toujours l'analyse par **mots-clés**. Pour tester Gemini, déployez sur Netlify (ou utilisez `netlify dev`).
 
 > **Exemple Netlify** : [projet test](https://nimble-churros-b2b44c.netlify.app/)
 
@@ -53,26 +63,49 @@ Puis ouvrez [http://localhost:3000](http://localhost:3000).
 
 ```
 Permis/
-├── index.html           # Page principale
-├── app.js               # Logique (questions, analyse, UI)
-├── styles.css           # Styles
+├── index.html                 # Page + import map Three.js
+├── styles.css                 # Design (thèmes clair/sombre)
+├── src/
+│   ├── app.js                 # Contrôleur : séries, examen, rendu, feedback
+│   ├── deck.js                # Mélange aléatoire non biaisé (crypto)
+│   ├── grading.js             # Analyse Gemini + repli mots-clés
+│   ├── progress.js            # Progression locale (localStorage)
+│   └── three/
+│       ├── viewer.js          # Moteur 3D : caméra, sélection, surbrillance, infobulles
+│       ├── kit.js             # Matériaux, géométries, pictogrammes dessinés
+│       ├── car.js             # Véhicule procédural partagé
+│       └── scenes/            # cockpit.js, engine.js, exterior.js, road.js
 ├── data/
-│   ├── questions.json   # Banque de questions + keyPoints
-│   └── images-config.json  # Images et zones cliquables (VI/VE)
-├── netlify/
-│   └── functions/
-│       └── analyze-gemini.js  # Fonction serverless appelant l'API Gemini
-├── netlify.toml         # Config Netlify
-└── README.md            # Ce fichier
+│   └── questions.json         # Banque de questions + interactions 3D
+├── netlify/functions/
+│   └── analyze-gemini.js      # Fonction serverless appelant l'API Gemini
+└── netlify.toml
 ```
 
 ### Données
 
 Chaque question dans `data/questions.json` contient :
 
-- `question` : la question posée
-- `expectedAnswer` : la réponse de référence
-- `keyPoints` : notions à retrouver dans la réponse (pour l'analyse mots-clés)
+- `question`, `expectedAnswer`, `keyPoints` (analyse mots-clés), `fiche` (numéro de fiche, relie vérification et question de sécurité)
+- `explain` (optionnel) : le « À retenir » affiché après la réponse
+- `interaction` (optionnel) : la version 3D de la question
+
+```json
+"interaction": {
+  "scene": "cockpit",
+  "steps": [
+    { "targets": ["rearDefrostBtn"], "state": { "rearDefrost": true }, "prompt": "Étape 1 — actionnez le dégivrage" },
+    { "targets": ["rearDefrostLight"], "prompt": "Étape 2 — montrez le voyant" }
+  ],
+  "hint": "Le bouton est sur la console centrale…"
+}
+```
+
+- `targets` : identifiants d'éléments acceptés (un seul suffit, ou tous avec `"all": true`)
+- `state` : état à atteindre après l'action (ex. essuie-glaces en vitesse rapide `{ "wiper": 3 }`)
+- Scène `road` : `"mode": "place"`, `range` (réussi) et `tolerance` (partiel) en mètres
+
+Les identifiants disponibles sont les clés `parts` de chaque fichier `src/three/scenes/*.js`.
 
 ---
 

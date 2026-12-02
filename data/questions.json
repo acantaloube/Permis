@@ -11,315 +11,797 @@
       "category": "VI",
       "question": "Montrez la commande de réglage de hauteur des feux.",
       "expectedAnswer": "Dispositif situé en général à gauche du volant.",
-      "keyPoints": ["gauche", "volant", "commande", "réglage", "hauteur"]
+      "keyPoints": [
+        "gauche",
+        "volant",
+        "commande",
+        "réglage",
+        "hauteur"
+      ],
+      "explain": "La molette est graduée de 0 à 3 environ. On augmente le chiffre quand le véhicule est chargé : le faisceau s'abaisse et n'éblouit pas les autres usagers.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "headlightLeveler"
+            ]
+          }
+        ],
+        "hint": "Regardez la partie basse du tableau de bord, à gauche du volant."
+      },
+      "fiche": 1
     },
     {
       "id": "01-qser",
       "category": "QSER",
       "question": "Pourquoi doit-on régler la hauteur des feux ?",
       "expectedAnswer": "Pour ne pas éblouir les autres usagers.",
-      "keyPoints": ["éblouir", "usagers", "autres"]
+      "keyPoints": [
+        "éblouir",
+        "usagers",
+        "autres"
+      ],
+      "explain": "Un véhicule chargé à l'arrière lève l'avant : les feux éclairent plus haut et risquent d'éblouir.",
+      "fiche": 1
     },
     {
       "id": "01-secours",
       "category": "secours",
       "question": "Comment et pourquoi protéger une zone de danger en cas d'accident de la route ?",
       "expectedAnswer": "En délimitant clairement et largement la zone de danger de façon visible pour protéger les victimes et éviter un sur-accident.",
-      "keyPoints": ["délimiter", "visible", "protéger", "victimes", "sur-accident"]
+      "keyPoints": [
+        "délimiter",
+        "visible",
+        "protéger",
+        "victimes",
+        "sur-accident"
+      ],
+      "fiche": 1
     },
     {
       "id": "02-ve",
       "category": "VE",
       "question": "Montrez où s'effectue le remplissage du produit lave-glace.",
       "expectedAnswer": "Le candidat ouvre le capot et montre le bocal.",
-      "keyPoints": ["capot", "bocal", "lave-glace"]
+      "keyPoints": [
+        "capot",
+        "bocal",
+        "lave-glace"
+      ],
+      "explain": "Le bouchon du bocal de lave-glace est souvent bleu et porte le pictogramme d'un pare-brise. On peut le remplir moteur chaud ou froid.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "washerTank"
+            ]
+          }
+        ],
+        "hint": "Cherchez un bouchon portant le symbole d'un pare-brise avec un jet d'eau."
+      },
+      "fiche": 2
     },
     {
       "id": "02-qser",
       "category": "QSER",
       "question": "Pourquoi est-il préférable d'utiliser un liquide spécial en hiver ?",
       "expectedAnswer": "Pour éviter le gel du liquide.",
-      "keyPoints": ["gel", "hiver", "éviter"]
+      "keyPoints": [
+        "gel",
+        "hiver",
+        "éviter"
+      ],
+      "fiche": 2
     },
     {
       "id": "02-secours",
       "category": "secours",
       "question": "Quels comportements adopter en cas de diffusion du signal d'alerte du SAIP ?",
       "expectedAnswer": "Se mettre en sécurité, s'informer grâce aux médias et sites internet des autorités, respecter les consignes des autorités.",
-      "keyPoints": ["sécurité", "s'informer", "médias", "consignes", "autorités"]
+      "keyPoints": [
+        "sécurité",
+        "s'informer",
+        "médias",
+        "consignes",
+        "autorités"
+      ],
+      "fiche": 2
     },
     {
       "id": "03-vi",
       "category": "VI",
       "question": "Mettez le rétroviseur intérieur en position nuit.",
       "expectedAnswer": "Si véhicule équipé d'un système automatique, le candidat l'indique.",
-      "keyPoints": ["rétroviseur", "nuit", "position"]
+      "keyPoints": [
+        "rétroviseur",
+        "nuit",
+        "position"
+      ],
+      "explain": "Le levier incline le miroir : l'image des phares des véhicules suiveurs est atténuée. Certains rétroviseurs sont électrochromes (automatiques) : il suffit alors de l'indiquer.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "rearMirror"
+            ],
+            "state": {
+              "mirrorNight": true
+            },
+            "prompt": "Basculez le rétroviseur en position nuit"
+          }
+        ],
+        "hint": "Le rétroviseur intérieur possède un petit levier sous son boîtier : cliquez dessus."
+      },
+      "fiche": 3
     },
     {
       "id": "03-qser",
       "category": "QSER",
       "question": "Quel est l'intérêt de la position nuit du rétroviseur ?",
       "expectedAnswer": "Ne pas être ébloui par les feux du véhicule suiveur.",
-      "keyPoints": ["ébloui", "feux", "véhicule", "suiveur"]
+      "keyPoints": [
+        "ébloui",
+        "feux",
+        "véhicule",
+        "suiveur"
+      ],
+      "fiche": 3
     },
     {
       "id": "03-secours",
       "category": "secours",
       "question": "Comment est composé le signal d'alerte du SAIP diffusé par les sirènes ?",
       "expectedAnswer": "Signal National d'Alerte (SNA) : variation sur trois cycles. Signal de fin d'alerte : signal continu.",
-      "keyPoints": ["SNA", "trois cycles", "variation", "signal continu", "fin d'alerte"]
+      "keyPoints": [
+        "SNA",
+        "trois cycles",
+        "variation",
+        "signal continu",
+        "fin d'alerte"
+      ],
+      "fiche": 3
     },
     {
       "id": "04-ve",
       "category": "VE",
       "question": "Contrôlez l'état du flanc sur l'un des pneumatiques.",
       "expectedAnswer": "En bon état, toute anomalie doit être signalée.",
-      "keyPoints": ["bon état", "anomalie", "flanc", "pneumatique"]
+      "keyPoints": [
+        "bon état",
+        "anomalie",
+        "flanc",
+        "pneumatique"
+      ],
+      "explain": "On recherche coupures, hernies (bosses) ou craquelures sur le flanc. Toute anomalie doit être signalée : un flanc abîmé peut provoquer un éclatement.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "tireFL",
+              "tireFR",
+              "tireRL",
+              "tireRR"
+            ]
+          }
+        ],
+        "hint": "Le flanc, c'est la face latérale du pneu, entre la jante et la bande de roulement."
+      },
+      "fiche": 4
     },
     {
       "id": "04-qser",
       "category": "QSER",
       "question": "Citez un endroit où l'on peut trouver les pressions préconisées pour les pneumatiques.",
       "expectedAnswer": "Sur une plaque sur une portière, dans la notice d'utilisation, au niveau de la trappe à carburant.",
-      "keyPoints": ["plaque", "portière", "notice", "trappe", "carburant"]
+      "keyPoints": [
+        "plaque",
+        "portière",
+        "notice",
+        "trappe",
+        "carburant"
+      ],
+      "explain": "La pression se contrôle à froid, idéalement une fois par mois et avant un long trajet.",
+      "fiche": 4
     },
     {
       "id": "04-secours",
       "category": "secours",
       "question": "Sur autoroute, comment indiquer avec précision les lieux de l'accident depuis un téléphone portable ?",
       "expectedAnswer": "En indiquant le numéro de l'autoroute, le sens de circulation et le point kilométrique.",
-      "keyPoints": ["numéro", "autoroute", "sens", "point kilométrique"]
+      "keyPoints": [
+        "numéro",
+        "autoroute",
+        "sens",
+        "point kilométrique"
+      ],
+      "fiche": 4
     },
     {
       "id": "05-vi",
       "category": "VI",
       "question": "Faites fonctionner les essuie-glaces avants du véhicule sur la position la plus rapide.",
       "expectedAnswer": "Actionner la commande appropriée.",
-      "keyPoints": ["essuie-glace", "rapide", "avant"]
+      "keyPoints": [
+        "essuie-glace",
+        "rapide",
+        "avant"
+      ],
+      "explain": "Le commodo se manœuvre cran par cran : intermittent, vitesse lente, puis vitesse rapide.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "wiperStalk"
+            ],
+            "state": {
+              "wiper": 3
+            },
+            "prompt": "Actionnez la commande jusqu'à la vitesse la plus rapide"
+          }
+        ],
+        "hint": "La commande des essuie-glaces est le levier à droite du volant. Chaque clic la passe au cran suivant."
+      },
+      "fiche": 5
     },
     {
       "id": "05-qser",
       "category": "QSER",
       "question": "Comment détecter l'usure des essuie-glaces en circulation ?",
       "expectedAnswer": "En cas de pluie, lorsqu'ils laissent des traces sur le pare-brise.",
-      "keyPoints": ["pluie", "traces", "pare-brise", "usure"]
+      "keyPoints": [
+        "pluie",
+        "traces",
+        "pare-brise",
+        "usure"
+      ],
+      "fiche": 5
     },
     {
       "id": "05-secours",
       "category": "secours",
       "question": "Comment vérifier la respiration d'une victime ?",
       "expectedAnswer": "Regarder si le ventre et la poitrine se soulèvent et sentir de l'air à l'expiration.",
-      "keyPoints": ["ventre", "poitrine", "soulèvent", "air", "expiration"]
+      "keyPoints": [
+        "ventre",
+        "poitrine",
+        "soulèvent",
+        "air",
+        "expiration"
+      ],
+      "fiche": 5
     },
     {
       "id": "06-ve",
       "category": "VE",
       "question": "Vérifiez l'état et la propreté des plaques d'immatriculation.",
       "expectedAnswer": "Plaques à l'avant et à l'arrière, propres et en bon état.",
-      "keyPoints": ["avant", "arrière", "propres", "bon état"]
+      "keyPoints": [
+        "avant",
+        "arrière",
+        "propres",
+        "bon état"
+      ],
+      "explain": "Les deux plaques doivent être propres, lisibles et en bon état. La nuit, la plaque arrière doit être éclairée.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "plateFront",
+              "plateRear"
+            ],
+            "all": true,
+            "prompt": "Montrez chaque plaque à vérifier"
+          }
+        ],
+        "hint": "Il y a une plaque à l'avant et une à l'arrière : faites le tour du véhicule."
+      },
+      "fiche": 6
     },
     {
       "id": "06-qser",
       "category": "QSER",
       "question": "Quelles sont les précautions à prendre en cas d'installation d'un porte-vélo ?",
       "expectedAnswer": "La plaque d'immatriculation et les feux doivent être visibles.",
-      "keyPoints": ["plaque", "feux", "visibles", "immatriculation"]
+      "keyPoints": [
+        "plaque",
+        "feux",
+        "visibles",
+        "immatriculation"
+      ],
+      "fiche": 6
     },
     {
       "id": "06-secours",
       "category": "secours",
       "question": "Qu'est-ce qu'une perte de connaissance ?",
       "expectedAnswer": "C'est lorsque la victime ne répond pas et ne réagit pas mais respire.",
-      "keyPoints": ["ne répond pas", "ne réagit pas", "respire"]
+      "keyPoints": [
+        "ne répond pas",
+        "ne réagit pas",
+        "respire"
+      ],
+      "fiche": 6
     },
     {
       "id": "07-vi",
       "category": "VI",
       "question": "Vérifiez la présence du gilet de haute visibilité.",
       "expectedAnswer": "Indiquer où il se trouve sans obligation de le sortir.",
-      "keyPoints": ["gilet", "haute visibilité", "présence"]
+      "keyPoints": [
+        "gilet",
+        "haute visibilité",
+        "présence"
+      ],
+      "explain": "Le gilet doit pouvoir être enfilé avant de sortir du véhicule : il doit donc être accessible depuis le siège (boîte à gants, vide-poche…). Inutile de le sortir à l'examen.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "vest"
+            ]
+          }
+        ],
+        "hint": "Le gilet doit être à portée de main du conducteur : pensez aux rangements de la planche de bord."
+      },
+      "fiche": 7
     },
     {
       "id": "07-qser",
       "category": "QSER",
       "question": "En cas de panne ou d'accident, quel autre accessoire de sécurité est obligatoire ?",
       "expectedAnswer": "Le triangle de pré-signalisation.",
-      "keyPoints": ["triangle", "pré-signalisation"]
+      "keyPoints": [
+        "triangle",
+        "pré-signalisation"
+      ],
+      "explain": "Le triangle est obligatoire à bord, comme le gilet de haute visibilité.",
+      "fiche": 7
     },
     {
       "id": "07-secours",
       "category": "secours",
       "question": "Si un dégagement d'urgence de la victime est nécessaire, où doit-elle être déplacée ?",
       "expectedAnswer": "Dans un endroit suffisamment éloigné du danger et de ses conséquences.",
-      "keyPoints": ["éloigné", "danger", "conséquences"]
+      "keyPoints": [
+        "éloigné",
+        "danger",
+        "conséquences"
+      ],
+      "fiche": 7
     },
     {
       "id": "08-ve",
       "category": "VE",
       "question": "Montrez où s'effectue le contrôle du niveau du liquide de frein.",
       "expectedAnswer": "Le niveau est entre le mini et le maxi.",
-      "keyPoints": ["niveau", "mini", "maxi", "liquide", "frein"]
+      "keyPoints": [
+        "niveau",
+        "mini",
+        "maxi",
+        "liquide",
+        "frein"
+      ],
+      "explain": "Le niveau doit se situer entre les repères MINI et MAXI. Une baisse de niveau peut signaler une usure des plaquettes ou une fuite.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "brakeTank"
+            ]
+          }
+        ],
+        "hint": "Petit réservoir translucide, souvent côté conducteur, contre la paroi du fond (tablier)."
+      },
+      "fiche": 8
     },
     {
       "id": "08-qser",
       "category": "QSER",
       "question": "Quelle est la conséquence d'un niveau insuffisant du liquide de frein ?",
       "expectedAnswer": "Une perte d'efficacité du freinage.",
-      "keyPoints": ["perte", "efficacité", "freinage"]
+      "keyPoints": [
+        "perte",
+        "efficacité",
+        "freinage"
+      ],
+      "fiche": 8
     },
     {
       "id": "08-secours",
       "category": "secours",
       "question": "En cas de panne ou d'accident, quel équipement de sécurité doit être porté avant de quitter le véhicule ?",
       "expectedAnswer": "Le gilet de haute visibilité.",
-      "keyPoints": ["gilet", "haute visibilité", "avant", "sortir"]
+      "keyPoints": [
+        "gilet",
+        "haute visibilité",
+        "avant",
+        "sortir"
+      ],
+      "fiche": 8
     },
     {
       "id": "09-vi",
       "category": "VI",
       "question": "Vérifiez la présence du certificat d'immatriculation du véhicule (carte grise).",
       "expectedAnswer": "La photocopie est acceptée.",
-      "keyPoints": ["certificat", "immatriculation", "carte grise"]
+      "keyPoints": [
+        "certificat",
+        "immatriculation",
+        "carte grise"
+      ],
+      "explain": "À l'examen, une photocopie du certificat d'immatriculation est acceptée. Lors d'un contrôle, on présente aussi l'attestation d'assurance et le permis de conduire.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "registration"
+            ]
+          }
+        ],
+        "hint": "Les papiers du véhicule sont habituellement rangés dans la boîte à gants. Ouvrez-la."
+      },
+      "fiche": 9
     },
     {
       "id": "09-qser",
       "category": "QSER",
       "question": "Quels sont les deux autres documents obligatoires à présenter en cas de contrôle ?",
       "expectedAnswer": "L'attestation d'assurance et le permis de conduire.",
-      "keyPoints": ["assurance", "permis"]
+      "keyPoints": [
+        "assurance",
+        "permis"
+      ],
+      "fiche": 9
     },
     {
       "id": "09-secours",
       "category": "secours",
       "question": "Pourquoi l'alerte auprès des services de secours doit-elle être rapide et précise ?",
       "expectedAnswer": "Pour permettre aux services de secours d'apporter les moyens adaptés aux victimes dans le délai le plus court.",
-      "keyPoints": ["moyens adaptés", "délai", "court", "victimes"]
+      "keyPoints": [
+        "moyens adaptés",
+        "délai",
+        "court",
+        "victimes"
+      ],
+      "fiche": 9
     },
     {
       "id": "10-vi",
       "category": "VI",
       "question": "Contrôlez l'état de tous les balais d'essuie-glace du véhicule.",
       "expectedAnswer": "Vérifier l'état des balais.",
-      "keyPoints": ["balais", "essuie-glace", "état"]
+      "keyPoints": [
+        "balais",
+        "essuie-glace",
+        "état"
+      ],
+      "explain": "On vérifie que le caoutchouc n'est ni déchiré, ni durci, ni décollé — sans oublier le balai arrière s'il y en a un.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "wiperBlades"
+            ]
+          }
+        ],
+        "hint": "Les balais sont à l'extérieur, au pied du pare-brise."
+      },
+      "fiche": 10
     },
     {
       "id": "10-qser",
       "category": "QSER",
       "question": "Quel est le risque de circuler avec des balais d'essuie-glace défectueux ?",
       "expectedAnswer": "Une mauvaise visibilité en cas d'intempéries.",
-      "keyPoints": ["visibilité", "intempéries", "mauvaise"]
+      "keyPoints": [
+        "visibilité",
+        "intempéries",
+        "mauvaise"
+      ],
+      "fiche": 10
     },
     {
       "id": "10-secours",
       "category": "secours",
       "question": "Quels sont les numéros d'urgence à composer ?",
       "expectedAnswer": "18 (pompiers), 15 (SAMU), 112 (urgence UE).",
-      "keyPoints": ["18", "15", "112"]
+      "keyPoints": [
+        "18",
+        "15",
+        "112"
+      ],
+      "explain": "Le 112 fonctionne dans toute l'Union européenne. Le 114 est réservé aux personnes sourdes ou malentendantes (SMS).",
+      "fiche": 10
     },
     {
       "id": "11-vi",
       "category": "VI",
       "question": "Montrez l'indicateur de niveau de carburant.",
       "expectedAnswer": "Sur le tableau de bord.",
-      "keyPoints": ["tableau de bord", "carburant", "niveau"]
+      "keyPoints": [
+        "tableau de bord",
+        "carburant",
+        "niveau"
+      ],
+      "explain": "Le petit triangle à côté de la pompe indique de quel côté se trouve la trappe à carburant.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "fuelGauge"
+            ]
+          }
+        ],
+        "hint": "Regardez le combiné d'instruments derrière le volant : cherchez le pictogramme d'une pompe."
+      },
+      "fiche": 11
     },
     {
       "id": "11-qser",
       "category": "QSER",
       "question": "Quelles sont les précautions à prendre lors du remplissage du réservoir ?",
       "expectedAnswer": "Arrêter le moteur, ne pas fumer, ne pas téléphoner.",
-      "keyPoints": ["moteur", "fumer", "téléphoner"]
+      "keyPoints": [
+        "moteur",
+        "fumer",
+        "téléphoner"
+      ],
+      "fiche": 11
     },
     {
       "id": "11-secours",
       "category": "secours",
       "question": "Quels comportements adopter en présence d'une victime qui ne répond pas, ne réagit pas, mais respire ?",
       "expectedAnswer": "La placer en position latérale de sécurité (PLS), alerter les secours, surveiller la respiration.",
-      "keyPoints": ["PLS", "position latérale", "alerter", "surveiller", "respiration"]
+      "keyPoints": [
+        "PLS",
+        "position latérale",
+        "alerter",
+        "surveiller",
+        "respiration"
+      ],
+      "explain": "Après la PLS, on surveille la respiration jusqu'à l'arrivée des secours.",
+      "fiche": 11
     },
     {
       "id": "12-ve",
       "category": "VE",
       "question": "Montrez où s'effectue le remplissage du liquide de refroidissement.",
       "expectedAnswer": "Ouvrir le capot et montrer le bocal.",
-      "keyPoints": ["capot", "bocal", "refroidissement"]
+      "keyPoints": [
+        "capot",
+        "bocal",
+        "refroidissement"
+      ],
+      "explain": "Le liquide de refroidissement se contrôle moteur froid. Ne jamais ouvrir le vase moteur chaud : le liquide sous pression peut brûler.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "coolantTank"
+            ]
+          }
+        ],
+        "hint": "C'est un vase d'expansion translucide avec des repères MINI/MAXI et un bouchon portant un thermomètre."
+      },
+      "fiche": 12
     },
     {
       "id": "12-qser",
       "category": "QSER",
       "question": "Quel est le danger si l'on complète le niveau du liquide de refroidissement lorsque le moteur est chaud ?",
       "expectedAnswer": "Un risque de brûlure.",
-      "keyPoints": ["brûlure", "chaud"]
+      "keyPoints": [
+        "brûlure",
+        "chaud"
+      ],
+      "fiche": 12
     },
     {
       "id": "12-secours",
       "category": "secours",
       "question": "Comment arrêter une hémorragie ?",
       "expectedAnswer": "En appuyant fortement sur la plaie avec les doigts ou la paume de la main, en mettant un tissu propre.",
-      "keyPoints": ["appuyer", "fortement", "tissu propre", "plaie"]
+      "keyPoints": [
+        "appuyer",
+        "fortement",
+        "tissu propre",
+        "plaie"
+      ],
+      "explain": "Si le saignement ne s'arrête pas, on maintient la compression et on alerte les secours.",
+      "fiche": 12
     },
     {
       "id": "13-vi",
       "category": "VI",
       "question": "Actionnez le dégivrage de la lunette arrière et montrez le voyant correspondant.",
       "expectedAnswer": "Actionner et montrer le voyant.",
-      "keyPoints": ["dégivrage", "lunette", "arrière", "voyant"]
+      "keyPoints": [
+        "dégivrage",
+        "lunette",
+        "arrière",
+        "voyant"
+      ],
+      "explain": "Un témoin orange s'allume au tableau de bord (et souvent sur le bouton). Le dégivrage se coupe généralement seul après quelques minutes.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "rearDefrostBtn"
+            ],
+            "state": {
+              "rearDefrost": true
+            },
+            "prompt": "Étape 1 — actionnez le dégivrage de la lunette arrière"
+          },
+          {
+            "targets": [
+              "rearDefrostLight"
+            ],
+            "prompt": "Étape 2 — montrez le voyant qui s'est allumé au tableau de bord"
+          }
+        ],
+        "hint": "Le bouton est sur la console centrale : son pictogramme est un rectangle avec des flèches ondulées."
+      },
+      "fiche": 13
     },
     {
       "id": "13-qser",
       "category": "QSER",
       "question": "Quelle peut être la conséquence d'une panne de dégivrage de la lunette arrière ?",
       "expectedAnswer": "Une insuffisance ou une absence de visibilité vers l'arrière.",
-      "keyPoints": ["visibilité", "arrière", "absence"]
+      "keyPoints": [
+        "visibilité",
+        "arrière",
+        "absence"
+      ],
+      "fiche": 13
     },
     {
       "id": "13-secours",
       "category": "secours",
       "question": "Hors autoroute, où doit être placé le triangle de pré-signalisation en cas de panne ou accident ?",
       "expectedAnswer": "À environ 30 m de la panne ou de l'accident, ou avant un virage ou un sommet de côte.",
-      "keyPoints": ["30 m", "distance", "virage", "sommet"]
+      "keyPoints": [
+        "30 m",
+        "distance",
+        "virage",
+        "sommet"
+      ],
+      "explain": "Le triangle se place à environ 30 m en amont du danger, ou avant un virage ou un sommet de côte qui masquerait le véhicule. Enfilez le gilet avant de sortir.",
+      "interaction": {
+        "scene": "road",
+        "mode": "place",
+        "range": [
+          25,
+          35
+        ],
+        "tolerance": [
+          18,
+          45
+        ],
+        "prompt": "Faites glisser le triangle derrière le véhicule, puis validez",
+        "hint": "Le triangle doit être visible suffisamment tôt par les usagers qui arrivent derrière vous."
+      },
+      "fiche": 13
     },
     {
       "id": "14-ve",
       "category": "VE",
       "question": "Contrôlez l'état, la propreté et le fonctionnement de tous les clignotants côté trottoir.",
       "expectedAnswer": "Clignotants propres, en bon état et fonctionnels.",
-      "keyPoints": ["clignotants", "propre", "bon état", "fonctionnement"]
+      "keyPoints": [
+        "clignotants",
+        "propre",
+        "bon état",
+        "fonctionnement"
+      ],
+      "explain": "Côté trottoir = côté droit en France. Un clignotement anormalement rapide signale une ampoule défaillante.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "indFR",
+              "indSR",
+              "indRR"
+            ],
+            "all": true,
+            "prompt": "Montrez chaque clignotant côté trottoir"
+          }
+        ],
+        "hint": "En France, le trottoir est à droite. Il y a un clignotant à l'avant, un répétiteur sur l'aile et un à l'arrière."
+      },
+      "fiche": 14
     },
     {
       "id": "14-qser",
       "category": "QSER",
       "question": "Quelle est la signification d'un clignotement plus rapide ?",
       "expectedAnswer": "Non fonctionnement de l'une des ampoules.",
-      "keyPoints": ["ampoule", "défaillante", "rapide"]
+      "keyPoints": [
+        "ampoule",
+        "défaillante",
+        "rapide"
+      ],
+      "fiche": 14
     },
     {
       "id": "14-secours",
       "category": "secours",
       "question": "Quelles sont les conditions pour réaliser le dégagement d'urgence d'une victime ?",
       "expectedAnswer": "La victime doit être visible, facile à atteindre, rien ne doit gêner son dégagement, et il faut être sûr de pouvoir le réaliser.",
-      "keyPoints": ["visible", "accessible", "danger", "sûr"]
+      "keyPoints": [
+        "visible",
+        "accessible",
+        "danger",
+        "sûr"
+      ],
+      "fiche": 14
     },
     {
       "id": "15-vi",
       "category": "VI",
       "question": "Montrez le voyant d'alerte signalant une pression insuffisante d'huile dans le moteur.",
       "expectedAnswer": "Sur le tableau de bord.",
-      "keyPoints": ["voyant", "huile", "pression", "tableau"]
+      "keyPoints": [
+        "voyant",
+        "huile",
+        "pression",
+        "tableau"
+      ],
+      "explain": "Ce voyant rouge en forme de burette s'allume brièvement au démarrage. S'il s'allume en roulant : s'arrêter dès que possible et couper le moteur.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "oilLight"
+            ]
+          }
+        ],
+        "hint": "Les voyants sont au centre du combiné, entre les deux cadrans. Cherchez une burette d'huile."
+      },
+      "fiche": 15
     },
     {
       "id": "15-qser",
       "category": "QSER",
       "question": "Quelles sont les conditions à respecter pour contrôler le niveau d'huile ?",
       "expectedAnswer": "Moteur froid et sur un terrain plat.",
-      "keyPoints": ["moteur froid", "terrain plat"]
+      "keyPoints": [
+        "moteur froid",
+        "terrain plat"
+      ],
+      "fiche": 15
     },
     {
       "id": "15-secours",
       "category": "secours",
       "question": "Quelles sont les trois informations à transmettre aux services de secours ?",
       "expectedAnswer": "Le numéro de téléphone, la nature et la localisation la plus précise du problème.",
-      "keyPoints": ["téléphone", "nature", "localisation"]
+      "keyPoints": [
+        "téléphone",
+        "nature",
+        "localisation"
+      ],
+      "explain": "Ne raccrochez que lorsque l'opérateur vous le demande.",
+      "fiche": 15
     }
-  ]
+  ],
+  "version": 2
 }

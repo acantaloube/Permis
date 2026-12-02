@@ -1,7 +1,7 @@
 {
   "name": "revision-permis",
-  "version": "1.0.0",
-  "description": "Révision du permis B par saisie libre avec analyse sémantique",
+  "version": "2.0.0",
+  "description": "Révision du permis B : vérifications en 3D interactive, saisie libre et analyse sémantique",
   "scripts": {
     "start": "npx serve . -p 3000",
     "dev": "npx serve . -p 3000"
