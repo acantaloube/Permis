@@ -1176,7 +1176,11 @@ body[data-mode='exam'] .filters {
     display: none;
   }
   .answer-row {
-    justify-content: flex-end;
+    justify-content: space-between;
+  }
+  .answer-note {
+    font-size: 12px;
+    line-height: 1.35;
   }
   .actions .btn {
     flex: 1 1 auto;

@@ -1,4 +1,9 @@
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const BANK = require('../../data/questions.json');
+
+const QUESTIONS = new Map(BANK.questions.map((q) => [q.id, q]));
+const MAX_ANSWER = 500;
+const MAX_BODY = 4096;
 
 /**
  * Netlify serverless function
@@ -6,10 +11,13 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
  *
  * Input (JSON POST):
  * {
- *   question: string,
- *   expectedAnswer: string,
- *   userAnswer: string
+ *   questionId: string,   // id d'une question de data/questions.json
+ *   userAnswer: string    // 1 à 500 caractères
  * }
+ *
+ * La question et la réponse attendue sont lues côté serveur : la fonction ne peut
+ * donc pas servir de relais générique vers Gemini (seules les questions de la banque
+ * sont acceptées, avec une réponse de taille limitée).
  *
  * Output (200):
  * {
@@ -41,6 +49,14 @@ exports.handler = async (event) => {
     };
   }
 
+  if ((event.body || '').length > MAX_BODY) {
+    return {
+      statusCode: 413,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Requête trop volumineuse' }),
+    };
+  }
+
   let payload;
   try {
     payload = JSON.parse(event.body || '{}');
@@ -52,15 +68,18 @@ exports.handler = async (event) => {
     };
   }
 
-  const { question, expectedAnswer, userAnswer } = payload;
+  const entry = typeof payload.questionId === 'string' ? QUESTIONS.get(payload.questionId) : null;
+  const userAnswer = typeof payload.userAnswer === 'string' ? payload.userAnswer.trim() : '';
 
-  if (!question || !expectedAnswer || !userAnswer) {
+  if (!entry || !userAnswer || userAnswer.length > MAX_ANSWER) {
     return {
       statusCode: 400,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Champs requis manquants (question, expectedAnswer, userAnswer)' }),
+      body: JSON.stringify({ error: `Requête invalide : questionId inconnu ou réponse vide / > ${MAX_ANSWER} caractères` }),
     };
   }
+
+  const { question, expectedAnswer } = entry;
 
   const prompt = `
 Tu es examinateur du permis de conduire français (vérifications intérieures / extérieures, sécurité routière, premiers secours).

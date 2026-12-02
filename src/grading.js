@@ -4,6 +4,8 @@
  * 2) Local fallback: tolerant keyword matching (accents, plurals/verb endings, small typos)
  */
 
+export const MAX_ANSWER = 500;
+
 const STOP = new Set(
   'le la les l un une des de du d et ou a au aux en pour par sur dans ne pas que qui se s sa son ses il elle on est sont avec plus tres ce cette ces y me te nous vous leur leurs lui ca c n'.split(' '),
 );
@@ -91,7 +93,7 @@ async function gradeWithGemini(answer, question) {
     const res = await fetch('/.netlify/functions/analyze-gemini', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: question.question, expectedAnswer: question.expectedAnswer, userAnswer: answer }),
+      body: JSON.stringify({ questionId: question.id, userAnswer: answer.slice(0, MAX_ANSWER) }),
       signal: ctrl.signal,
     });
     if (!res.ok) return null;
