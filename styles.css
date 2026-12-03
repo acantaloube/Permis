@@ -36,35 +36,34 @@
   --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #111214;
-    --surface: #18191c;
-    --surface-2: #1f2024;
-    --surface-3: #27292e;
-    --border: #2a2c31;
-    --border-strong: #383b42;
-    --text: #ececee;
-    --text-2: #a4a7ae;
-    --text-3: #72757c;
-    --accent: #6e8dff;
-    --accent-hover: #8aa3ff;
-    --accent-weak: #1e2540;
-    --on-accent: #0d1024;
-    --ok: #4cc98a;
-    --ok-weak: #14291f;
-    --warn: #e9a54b;
-    --warn-weak: #2e2414;
-    --bad: #f0767a;
-    --bad-weak: #321a1c;
-    --viewer-bg: #1c1d21;
-    --cat-VI: #6e8dff;
-    --cat-VE: #3cc2b3;
-    --cat-QSER: #e9a54b;
-    --cat-secours: #f0767a;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.6);
-  }
+/* Sombre par défaut ; clair seulement si l'utilisateur le choisit */
+:root:not([data-theme='light']) {
+  color-scheme: dark;
+  --bg: #111214;
+  --surface: #18191c;
+  --surface-2: #1f2024;
+  --surface-3: #27292e;
+  --border: #2a2c31;
+  --border-strong: #383b42;
+  --text: #ececee;
+  --text-2: #a4a7ae;
+  --text-3: #72757c;
+  --accent: #6e8dff;
+  --accent-hover: #8aa3ff;
+  --accent-weak: #1e2540;
+  --on-accent: #0d1024;
+  --ok: #4cc98a;
+  --ok-weak: #14291f;
+  --warn: #e9a54b;
+  --warn-weak: #2e2414;
+  --bad: #f0767a;
+  --bad-weak: #321a1c;
+  --viewer-bg: #1c1d21;
+  --cat-VI: #6e8dff;
+  --cat-VE: #3cc2b3;
+  --cat-QSER: #e9a54b;
+  --cat-secours: #f0767a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -14px rgb(0 0 0 / 0.6);
 }
 
 *,
@@ -202,6 +201,14 @@ button {
 .icon-btn:hover {
   background: var(--surface-2);
   color: var(--text);
+}
+/* Bouton thème : soleil en mode sombre (passer au clair), lune en mode clair */
+.icon-moon,
+:root[data-theme='light'] .icon-sun {
+  display: none;
+}
+:root[data-theme='light'] .icon-moon {
+  display: block;
 }
 
 /* ---------- Filters + progress ---------- */
@@ -1208,5 +1215,15 @@ body[data-mode='exam'] .filters {
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Très petits écrans : le logo « B » suffit, pour laisser la place au bouton thème */
+@media (max-width: 440px) {
+  .brand-text {
+    display: none;
+  }
+  .topbar .icon-btn {
+    width: 34px;
   }
 }
