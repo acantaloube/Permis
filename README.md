@@ -35,7 +35,7 @@ Les vérifications « Montrez… / Actionnez… / Vérifiez… » se font **dire
 | À retenir | Une courte explication après chaque question |
 | Progression | Résultats enregistrés sur l'appareil (localStorage), filtre « À revoir », statistiques par catégorie |
 | Filtres | Toutes, Intérieur, Extérieur, Sécurité, Secours, Vues 3D, À revoir |
-| Thème | Clair / sombre automatique, responsive mobile (glisser, pincer, boutons de zoom) |
+| Thème | Sombre par défaut (bouton pour passer en clair, choix mémorisé), responsive mobile (glisser, pincer, boutons de zoom) |
 | Raccourcis | `Entrée` valider · `Maj+Entrée` retour à la ligne · `→` ou `N` question suivante · `H` indice |
 
 ---

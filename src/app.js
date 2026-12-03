@@ -84,10 +84,34 @@ function getViewer() {
     viewer.onPick = onPick;
     viewer.onDrag = onDrag;
     viewer.canAct = canAct;
-    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => viewer.refreshTheme());
     return viewer;
   });
   return viewerPromise;
+}
+
+// ------------------------------------------------------------------ theme (dark by default)
+const THEME_KEY = 'permisB.theme';
+
+function syncThemeButton() {
+  const light = document.documentElement.dataset.theme === 'light';
+  const label = light ? 'Passer en mode sombre' : 'Passer en mode clair';
+  const btn = $('#themeBtn');
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+  $('#themeColor')?.setAttribute('content', light ? '#f6f5f2' : '#111214');
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const light = root.dataset.theme !== 'light';
+  if (light) root.dataset.theme = 'light';
+  else delete root.dataset.theme;
+  try {
+    if (light) localStorage.setItem(THEME_KEY, 'light');
+    else localStorage.removeItem(THEME_KEY);
+  } catch {}
+  syncThemeButton();
+  viewer?.refreshTheme();
 }
 
 const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
@@ -796,6 +820,8 @@ function bindChrome() {
         return render();
     }
   });
+  $('#themeBtn').addEventListener('click', toggleTheme);
+  syncThemeButton();
   const dlg = $('#statsDialog');
   $('#statsBtn').addEventListener('click', () => {
     renderStats();

@@ -202,7 +202,7 @@ export class Viewer {
     this.scene.background = bg;
     if (this.scene.fog) this.scene.fog.color.copy(bg);
     this.bg = bg;
-    this.dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    this.dark = document.documentElement.dataset.theme !== 'light';
     if (this.def) this._tintGround(this.def);
   }
 
