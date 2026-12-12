@@ -191,9 +191,11 @@ export function createCar({ bay = false, boot = false } = {}) {
     const hl = group(root, [2.06, 0.765, side * 0.55]);
     add(hl, rbox(0.08, 0.11, 0.36, 0.035), std(0x3a3f46, { roughness: 0.3, metalness: 0.3 }));
     const lamp = (color = 0xf2f5f7) => unique(std(color, { roughness: 0.12, metalness: 0.25, emissive: 0xffffff, emissiveIntensity: 0.04 }));
-    refs.lowBeams[key] = add(hl, new THREE.CylinderGeometry(0.038, 0.038, 0.03, 32), lamp(), [0.03, 0.01, side * 0.09], [0, 0, Math.PI / 2]);
-    refs.highBeams[key] = add(hl, new THREE.CylinderGeometry(0.032, 0.032, 0.03, 32), lamp(), [0.03, 0.01, -side * 0.06], [0, 0, Math.PI / 2]);
-    refs.positions[key] = add(hl, rbox(0.03, 0.014, 0.3, 0.006), lamp(0xffffff), [0.032, -0.042, 0]);
+    // The lower part of the housing sits inside the bodywork: keep every lamp in the visible top part.
+    refs.lowBeams[key] = add(hl, new THREE.CylinderGeometry(0.031, 0.031, 0.03, 32), lamp(), [0.03, 0.023, side * 0.09], [0, 0, Math.PI / 2]);
+    refs.highBeams[key] = add(hl, new THREE.CylinderGeometry(0.027, 0.027, 0.03, 32), lamp(), [0.03, 0.023, -side * 0.06], [0, 0, Math.PI / 2]);
+    // position light: a thin bar along the bottom of the visible housing, standing slightly proud
+    refs.positions[key] = add(hl, rbox(0.03, 0.017, 0.3, 0.007), lamp(0xffffff), [0.043, -0.018, 0]);
     refs.headlights[key] = hl;
 
     // LED daytime running light: a long white light bar in a black bezel, low on the bumper corner
