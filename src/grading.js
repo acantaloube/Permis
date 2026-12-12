@@ -80,7 +80,9 @@ export function gradeLocally(answer, question) {
     const hits = kt.filter((t) => tokenFound(t, answerStems)).length;
     (hits >= Math.ceil(kt.length * 0.7) ? found : missing).push(kp);
   }
-  const score = Math.round((found.length / Math.max(1, found.length + missing.length)) * 100);
+  // `need`: questions such as "citez deux exemples" only require part of the listed points
+  const need = Math.min(question.need || found.length + missing.length, found.length + missing.length);
+  const score = Math.round((Math.min(found.length, need) / Math.max(1, need)) * 100);
   const status = score >= 70 ? 'success' : score >= 40 ? 'partial' : 'error';
   return { status, score, found, missing, source: 'keywords' };
 }

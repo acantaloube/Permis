@@ -134,15 +134,15 @@ function screenTexture() {
   });
 }
 
-function docTexture() {
+function docTexture(title = "CERTIFICAT D'IMMATRICULATION", band = '#c94f6d', paper = '#f2efe6') {
   return canvasTex(300, 200, (g, w, h) => {
-    g.fillStyle = '#f2efe6';
+    g.fillStyle = paper;
     g.fillRect(0, 0, w, h);
-    g.fillStyle = '#c94f6d';
+    g.fillStyle = band;
     g.fillRect(0, 0, w, 34);
     g.fillStyle = '#ffffff';
     g.font = `700 17px ${FONT_STACK}`;
-    g.fillText("CERTIFICAT D'IMMATRICULATION", 12, 23);
+    g.fillText(title, 12, 23);
     g.fillStyle = '#8c8a83';
     for (let i = 0; i < 6; i++) g.fillRect(14, 54 + i * 22, 140 + ((i * 37) % 110), 8);
     g.fillStyle = '#1f4fbf';
@@ -162,6 +162,10 @@ export default function build() {
     ac: false,
     recirc: false,
     hazard: false,
+    highBeam: false,
+    rearFog: false,
+    rearWiper: false,
+    airbagOff: false,
     glovebox: false,
     leveler: 0,
     resetAt: 0,
@@ -216,6 +220,9 @@ export default function build() {
     ['indicatorLight', 'Témoin des clignotants', 'indicators', '#30d158', -0.4, 0.96],
     ['highBeamLight', 'Témoin des feux de route', 'highBeam', '#3b82f6', -0.37, 0.96],
     ['fogLight', 'Témoin du feu de brouillard arrière', 'rearFog', '#ffb020', -0.34, 0.96],
+    ['coolantTempLight', 'Voyant de température trop élevée du liquide de refroidissement', 'temp', '#ff3b30', -0.4, 0.925],
+    ['doorLight', "Voyant de portière mal fermée", 'door', '#ff3b30', -0.37, 0.925],
+    ['tpmsLight', 'Voyant de baisse de pression des pneumatiques', 'tpms', '#ffb020', -0.34, 0.925],
   ];
   const lights = {};
   for (const [id, label, icon, color, z, y] of lightDefs) {
@@ -240,11 +247,26 @@ export default function build() {
 
   const wiperStalk = group(w, [0.06, 0.03, -0.1]);
   add(wiperStalk, new THREE.CylinderGeometry(0.007, 0.009, 0.15, 12), M.dark, [0.075, 0, 0], [0, 0, Math.PI / 2]);
-  add(wiperStalk, new THREE.CylinderGeometry(0.013, 0.013, 0.05, 16), M.trim, [0.17, 0, 0], [0, 0, Math.PI / 2]);
+  add(wiperStalk, new THREE.CylinderGeometry(0.013, 0.013, 0.03, 16), M.trim, [0.16, 0, 0], [0, 0, Math.PI / 2]);
+  // Twist ring at the tip of the wiper stalk: rear wiper
+  const rearWiperRing = group(wiperStalk, [0.19, 0, 0]);
+  add(rearWiperRing, new THREE.CylinderGeometry(0.0135, 0.0135, 0.022, 16), std(0x7c838c, { roughness: 0.5 }), [0, 0, 0], [0, 0, Math.PI / 2]);
+  add(rearWiperRing, new THREE.BoxGeometry(0.004, 0.006, 0.03), M.dark, [0.004, 0.0135, 0]);
   const lightStalk = group(w, [-0.06, 0.03, -0.1]);
   add(lightStalk, new THREE.CylinderGeometry(0.009, 0.007, 0.15, 12), M.dark, [-0.075, 0, 0], [0, 0, Math.PI / 2]);
   add(lightStalk, new THREE.CylinderGeometry(0.013, 0.013, 0.05, 16), M.trim, [-0.17, 0, 0], [0, 0, Math.PI / 2]);
   add(lightStalk, new THREE.CylinderGeometry(0.0135, 0.0135, 0.012, 16), std(0x9aa1a9), [-0.155, 0, 0], [0, 0, Math.PI / 2]);
+
+  // Cruise control / speed limiter stalk, below the lights stalk
+  const cruiseStalk = group(w, [-0.06, -0.02, -0.075], [0, 0, 0.3]);
+  add(cruiseStalk, new THREE.CylinderGeometry(0.006, 0.007, 0.13, 12), M.dark, [-0.065, 0, 0], [0, 0, Math.PI / 2]);
+  add(cruiseStalk, new THREE.CylinderGeometry(0.011, 0.011, 0.03, 16), std(0x7c838c, { roughness: 0.5 }), [-0.14, 0, 0], [0, 0, Math.PI / 2]);
+  add(cruiseStalk, new THREE.CircleGeometry(0.0105, 20), selfLit(iconTex('cruise', { fg: '#ffffff', bg: '#2a2d32', pad: 0.12 }), 0.3), [-0.1555, 0, 0], [0, -Math.PI / 2, 0], { cast: false });
+
+  // Steering wheel adjustment lever, under the column
+  const steerLever = group(w, [0, -0.072, -0.15]);
+  add(steerLever, rbox(0.11, 0.014, 0.03, 0.006), std(0x2a2d31, { roughness: 0.55 }), [-0.04, 0, 0], [0, 0, 0.25]);
+  add(steerLever, rbox(0.03, 0.02, 0.035, 0.008), M.trim, [-0.095, -0.012, 0], [0, 0, 0.25]);
 
   // ---------- Lower-left controls: headlight leveler + dash dimmer ----------
   const leveler = group(root);
@@ -273,6 +295,7 @@ export default function build() {
     ['hazardBtn', 'Feux de détresse', 'hazard', '#ff4040', 0.02, 'hazard'],
     ['rearDefrostBtn', 'Dégivrage de la lunette arrière', 'rearDefrost', '#ffffff', 0.07, 'rearDefrost'],
     ['recircBtn', "Recyclage de l'air", 'recirc', '#ffffff', 0.12, 'recirc'],
+    ['rearFogBtn', 'Feu de brouillard arrière', 'rearFog', '#ffffff', 0.17, 'rearFog'],
   ];
   const buttons = {};
   for (const [id, label, icon, fg, z, key] of buttonDefs) {
@@ -305,8 +328,26 @@ export default function build() {
 
   const docMat = std(0xffffff, { map: docTexture(), roughness: 0.8 });
   const paper = std(0xf2efe6, { roughness: 0.9 });
-  const registration = add(root, new THREE.BoxGeometry(0.15, 0.1, 0.004), [paper, paper, paper, paper, paper, docMat], [0.7, 0.77, 0.617]);
+  const registration = add(root, new THREE.BoxGeometry(0.15, 0.1, 0.004), [paper, paper, paper, paper, paper, docMat], [0.725, 0.77, 0.617]);
   const insurance = add(root, new THREE.BoxGeometry(0.08, 0.004, 0.06), std(0x86c98a, { roughness: 0.85 }), [0.63, 0.713, 0.55]);
+
+  const constatMat = std(0xffffff, { map: docTexture('CONSTAT AMIABLE', '#2f6fe0', '#f4e27a'), roughness: 0.8 });
+  const constatEdge = std(0xf4e27a, { roughness: 0.85 });
+  const constat = add(root, new THREE.BoxGeometry(0.09, 0.006, 0.065), [constatEdge, constatEdge, constatMat, constatEdge, constatEdge, constatEdge], [0.72, 0.716, 0.56], [0, 0.1, 0]);
+
+  // Disposable breathalyser (éthylotest): white tube + blue cap, on the vest
+  const breathalyzer = group(root, [0.7, 0.772, 0.36], [Math.PI / 2, 0, 0.15]);
+  add(breathalyzer, new THREE.CylinderGeometry(0.009, 0.009, 0.085, 16), std(0xf2f2ee, { roughness: 0.5 }));
+  add(breathalyzer, new THREE.CylinderGeometry(0.0095, 0.0095, 0.02, 16), std(0x2f6fe0, { roughness: 0.4 }), [0, 0.05, 0]);
+  add(breathalyzer, new THREE.CylinderGeometry(0.012, 0.012, 0.03, 16), std(0x86b7ff, { transparent: true, opacity: 0.7, roughness: 0.2 }), [0, -0.05, 0]);
+
+  // Passenger airbag key switch, on the right-hand wall of the glovebox
+  const airbagSwitch = group(root, [0.608, 0.79, 0.614], [0, -Math.PI / 2, 0]);
+  add(airbagSwitch, rbox(0.01, 0.05, 0.05, 0.006), M.dark);
+  const airbagKey = group(airbagSwitch, [-0.008, 0, 0]);
+  add(airbagKey, new THREE.CylinderGeometry(0.013, 0.013, 0.006, 24), std(0x9aa1a9, { metalness: 0.6, roughness: 0.35 }), [0, 0, 0], [0, 0, Math.PI / 2]);
+  add(airbagKey, new THREE.BoxGeometry(0.004, 0.018, 0.003), M.dark, [-0.004, 0, 0]);
+  add(airbagSwitch, new THREE.PlaneGeometry(0.024, 0.024), selfLit(iconTex('airbagOff', { fg: '#ffffff', bg: '#2a2d32', pad: 0.08 }), 0.25), [-0.0055, 0.036, 0], FACE, { cast: false });
 
   // ---------- Windshield, wipers, A-pillars ----------
   const u = new THREE.Vector3(-0.67, 0.42, 0).normalize();
@@ -381,7 +422,9 @@ export default function build() {
       },
     },
     dimmer: { label: "Molette d'intensité de l'éclairage du tableau de bord", objects: [dimmer] },
-    lightStalk: { label: 'Commodo des feux et des clignotants', objects: [lightStalk] },
+    lightStalk: { label: 'Commodo des feux et des clignotants', objects: [lightStalk], action: toggle('highBeam', 'Feux de route allumés', 'Feux de croisement') },
+    cruiseStalk: { label: 'Commande du régulateur / limiteur de vitesse', objects: [cruiseStalk] },
+    steeringAdjust: { label: 'Levier de réglage du volant (hauteur et profondeur)', objects: [steerLever] },
     wiperStalk: {
       label: 'Commodo des essuie-glaces',
       objects: [wiperStalk],
@@ -389,6 +432,11 @@ export default function build() {
         s.wiper = (s.wiper + 1) % 4;
         return wiperNames[s.wiper];
       },
+    },
+    rearWiperSwitch: {
+      label: "Bague de commande de l'essuie-glace arrière",
+      objects: [rearWiperRing],
+      action: toggle('rearWiper', 'Essuie-glace arrière en marche', 'Essuie-glace arrière arrêté'),
     },
     wiperBlades: { label: "Balais d'essuie-glace", objects: wiperArms },
     steeringWheel: { label: 'Volant', objects: [rim, ...spokes] },
@@ -402,6 +450,13 @@ export default function build() {
     vest: { label: 'Gilet de haute visibilité', objects: [vest] },
     registration: { label: "Certificat d'immatriculation (carte grise)", objects: [registration] },
     insurance: { label: "Attestation d'assurance", objects: [insurance] },
+    constat: { label: 'Constat amiable', objects: [constat] },
+    breathalyzer: { label: 'Éthylotest', objects: [breathalyzer] },
+    airbagSwitch: {
+      label: "Commande de désactivation de l'airbag passager",
+      objects: [airbagSwitch],
+      action: toggle('airbagOff', 'Airbag passager désactivé (OFF)', 'Airbag passager activé (ON)'),
+    },
     doorPocket: { label: 'Vide-poche de portière', objects: [doorPocket], neutral: true, message: 'Vide' },
     armrest: { label: 'Accoudoir central', objects: [armrest], neutral: true, message: 'Vide' },
     gearLever: { label: 'Levier de vitesses', objects: [gear] },
@@ -443,6 +498,10 @@ export default function build() {
         ac: false,
         recirc: false,
         hazard: false,
+        highBeam: false,
+        rearFog: false,
+        rearWiper: false,
+        airbagOff: false,
         glovebox: false,
         leveler: 0,
         resetAt: state.time,
@@ -474,6 +533,9 @@ export default function build() {
       mirrorGlassMat.color.set(state.mirrorNight ? 0x7d858d : 0xd0d6dc);
       lid.rotation.z = approach(lid.rotation.z, state.glovebox ? 1.45 : 0, dt, 7);
       levelerWheel.rotation.z = approach(levelerWheel.rotation.z, -0.7 * state.leveler, dt);
+      lightStalk.rotation.y = approach(lightStalk.rotation.y, state.highBeam ? -0.18 : 0, dt);
+      rearWiperRing.rotation.x = approach(rearWiperRing.rotation.x, state.rearWiper ? 0.9 : 0, dt);
+      airbagKey.rotation.x = approach(airbagKey.rotation.x, state.airbagOff ? Math.PI / 2 : 0, dt);
 
       // Buttons LEDs
       for (const b of Object.values(buttons)) {
@@ -487,6 +549,8 @@ export default function build() {
         if (!selfTest) {
           if (id === 'rearDefrostLight') on = state.rearDefrost;
           else if (id === 'indicatorLight') on = state.hazard && blink;
+          else if (id === 'highBeamLight') on = state.highBeam;
+          else if (id === 'fogLight') on = state.rearFog;
           else on = false;
         }
         glow(l.mat, on ? 2.4 : 0.05);

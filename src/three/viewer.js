@@ -405,9 +405,13 @@ export class Viewer {
     const size = box.getSize(new THREE.Vector3()).length();
     if (this.mode === 'orbit') {
       const hinted = list.map((id) => this.def.parts[id]?.dir).filter(Boolean);
-      const dir = hinted.length === list.length
-        ? hinted.reduce((acc, d) => acc.add(new THREE.Vector3(...d).normalize()), new THREE.Vector3()).normalize()
-        : this.camera.position.clone().sub(this.orbit.target).normalize();
+      let dir = hinted.length === list.length
+        ? hinted.reduce((acc, d) => acc.add(new THREE.Vector3(...d).normalize()), new THREE.Vector3())
+        : this.camera.position.clone().sub(this.orbit.target);
+      // Parts all around the car (e.g. front and rear lights): the hints cancel out, so
+      // look from the curb side, slightly above, instead of straight down
+      if (hinted.length > 1 && Math.hypot(dir.x, dir.z) < 0.35 * hinted.length) dir = new THREE.Vector3(0.15, 0.5, 1);
+      dir.normalize();
       if (dir.lengthSq() < 0.01) dir.copy(this.camera.position).sub(this.orbit.target).normalize();
       const fit = tight
         ? (size / 2 / Math.tan((this.camera.fov * DEG) / 2)) * 1.05
