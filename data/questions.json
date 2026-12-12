@@ -475,7 +475,7 @@
     },
     {
       "id": "10-vi",
-      "category": "VI",
+      "category": "VE",
       "question": "Contrôlez l'état de tous les balais d'essuie-glace du véhicule.",
       "expectedAnswer": "Vérifier l'état des balais.",
       "keyPoints": [
@@ -799,7 +799,2586 @@
       ],
       "explain": "Ne raccrochez que lorsque l'opérateur vous le demande.",
       "fiche": 15
+    },
+    {
+      "id": "16-ve",
+      "category": "VE",
+      "question": "Contrôlez l'état, la propreté et le fonctionnement du ou des feux de brouillard arrière.",
+      "expectedAnswer": "Le candidat vérifie que les feux sont propres, en bon état et qu'ils fonctionnent (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "feu de brouillard",
+        "propre",
+        "fonctionne"
+      ],
+      "explain": "Le feu de brouillard arrière est rouge et très puissant. Il y en a souvent un seul, côté conducteur. Sur la voiture, le feu de recul occupe souvent la place symétrique.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "rearFog"
+            ],
+            "prompt": "Allumez le feu de brouillard arrière pour le contrôler"
+          }
+        ],
+        "hint": "Il se trouve à l'arrière, en bas du bouclier, côté conducteur (à gauche)."
+      },
+      "fiche": 16
+    },
+    {
+      "id": "16-qser",
+      "category": "QSER",
+      "question": "Dans quels cas utilise-t-on les feux de brouillard arrière ?",
+      "expectedAnswer": "Par temps de brouillard et de neige.",
+      "keyPoints": [
+        "brouillard",
+        "neige"
+      ],
+      "explain": "Ils sont interdits par simple pluie : leur puissance éblouit les usagers qui suivent.",
+      "fiche": 16
+    },
+    {
+      "id": "16-secours",
+      "category": "secours",
+      "question": "Par quels moyens doit être réalisée l'alerte des secours ?",
+      "expectedAnswer": "Avec un téléphone portable ou, à défaut, un téléphone fixe ou une borne d'appel d'urgence.",
+      "keyPoints": [
+        "portable",
+        "fixe",
+        "borne"
+      ],
+      "need": 2,
+      "fiche": 16
+    },
+    {
+      "id": "17-vi",
+      "category": "VI",
+      "question": "Vérifiez la présence de l'éthylotest.",
+      "expectedAnswer": "Le candidat montre l'éthylotest, en général rangé dans la boîte à gants.",
+      "keyPoints": [
+        "éthylotest",
+        "boîte à gants"
+      ],
+      "explain": "L'absence d'éthylotest n'est pas sanctionnée, mais il permet de vérifier soi-même son taux d'alcool avant de prendre le volant.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "breathalyzer"
+            ]
+          }
+        ],
+        "hint": "Ouvrez la boîte à gants : c'est un petit tube blanc avec un embout."
+      },
+      "fiche": 17
+    },
+    {
+      "id": "17-qser",
+      "category": "QSER",
+      "question": "A partir de quel taux d'alcoolémie, en période de permis probatoire, est-on en infraction ?",
+      "expectedAnswer": "0,2 g/l de sang, c'est-à-dire 0 verre : dès le premier verre, ce seuil peut être dépassé.",
+      "keyPoints": [
+        "0,2",
+        "verre"
+      ],
+      "need": 1,
+      "explain": "En permis probatoire, la limite est de 0,2 g/l de sang (0,1 mg/l d'air expiré). Pour les autres conducteurs, elle est de 0,5 g/l.",
+      "fiche": 17
+    },
+    {
+      "id": "17-secours",
+      "category": "secours",
+      "question": "Quel comportement doit-on adopter en présence d'une victime en arrêt cardiaque ?",
+      "expectedAnswer": "Alerter immédiatement les secours, masser (réanimation cardio-pulmonaire), défibriller avec un défibrillateur automatisé externe (DAE) si possible.",
+      "keyPoints": [
+        "alerter",
+        "masser",
+        "défibriller"
+      ],
+      "explain": "Alerter, masser, défibriller : chaque minute sans massage fait perdre environ 10 % de chances de survie.",
+      "fiche": 17
+    },
+    {
+      "id": "18-ve",
+      "category": "VE",
+      "question": "Contrôlez l'état, la propreté et le fonctionnement des feux de détresse à l'avant et à l'arrière.",
+      "expectedAnswer": "Le candidat allume les feux de détresse et vérifie que les quatre clignotants (et les répétiteurs) sont propres, en bon état et fonctionnent.",
+      "keyPoints": [
+        "clignotants",
+        "avant",
+        "arrière",
+        "fonctionnent"
+      ],
+      "explain": "Les feux de détresse font clignoter tous les clignotants en même temps. Faites le tour du véhicule pour vérifier chaque coin.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "indFL",
+              "indFR",
+              "indRL",
+              "indRR"
+            ],
+            "all": true,
+            "prompt": "Contrôlez les clignotants des quatre coins du véhicule"
+          }
+        ],
+        "hint": "Les feux de détresse utilisent les clignotants : deux à l'avant, deux à l'arrière."
+      },
+      "fiche": 18
+    },
+    {
+      "id": "18-qser",
+      "category": "QSER",
+      "question": "Dans quels cas doit-on utiliser les feux de détresse ?",
+      "expectedAnswer": "En cas de panne, d'accident ou de ralentissement important.",
+      "keyPoints": [
+        "panne",
+        "accident",
+        "ralentissement"
+      ],
+      "need": 2,
+      "fiche": 18
+    },
+    {
+      "id": "18-secours",
+      "category": "secours",
+      "question": "Dans quel cas peut-on positionner une victime en Position Latérale de Sécurité (PLS) ?",
+      "expectedAnswer": "Si la victime ne répond pas, ne réagit pas et respire.",
+      "keyPoints": [
+        "répond",
+        "respire"
+      ],
+      "fiche": 18
+    },
+    {
+      "id": "19-vi",
+      "category": "VI",
+      "question": "Montrez la commande de réglage du volant.",
+      "expectedAnswer": "Le candidat montre le levier de réglage, situé en général sous la colonne de direction. Il ne lui est pas demandé de changer le réglage.",
+      "keyPoints": [
+        "levier",
+        "sous",
+        "colonne",
+        "volant"
+      ],
+      "explain": "On règle le volant à l'arrêt, jamais en roulant. Bras légèrement fléchis, poignets posés sur le haut du volant.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "steeringAdjust"
+            ]
+          }
+        ],
+        "hint": "Regardez sous la colonne de direction, derrière le volant."
+      },
+      "fiche": 19
+    },
+    {
+      "id": "19-qser",
+      "category": "QSER",
+      "question": "Pourquoi est-il important de bien régler son volant ? Citez deux exemples.",
+      "expectedAnswer": "Le confort de conduite, l'accessibilité aux commandes, la visibilité du tableau de bord, l'efficacité des airbags.",
+      "keyPoints": [
+        "confort",
+        "commandes",
+        "tableau de bord",
+        "airbags"
+      ],
+      "need": 2,
+      "fiche": 19
+    },
+    {
+      "id": "19-secours",
+      "category": "secours",
+      "question": "Dans quelle situation peut-on déplacer une victime ?",
+      "expectedAnswer": "En présence d'un danger réel, immédiat et non contrôlable. Le déplacement de la victime doit rester exceptionnel.",
+      "keyPoints": [
+        "danger",
+        "immédiat",
+        "contrôlable"
+      ],
+      "need": 2,
+      "fiche": 19
+    },
+    {
+      "id": "20-ve",
+      "category": "VE",
+      "question": "Contrôlez l'état, la propreté et le fonctionnement des feux de route.",
+      "expectedAnswer": "Le candidat vérifie que les feux sont propres, en bon état et qu'ils fonctionnent (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "feux de route",
+        "propres",
+        "fonctionnent"
+      ],
+      "explain": "Les feux de route éclairent loin (au moins 100 m). On les remplace par les feux de croisement dès qu'on croise ou suit un autre usager.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "highBeamL",
+              "highBeamR"
+            ],
+            "all": true,
+            "prompt": "Allumez chaque feu de route pour le contrôler"
+          }
+        ],
+        "hint": "Dans chaque bloc optique avant, le feu de route est le plus petit, côté intérieur."
+      },
+      "fiche": 20
+    },
+    {
+      "id": "20-qser",
+      "category": "QSER",
+      "question": "Citez un cas d'utilisation de l'appel lumineux.",
+      "expectedAnswer": "Pour avertir de son approche, en cas de danger, ou à la place de l'avertisseur sonore (la nuit, en agglomération).",
+      "keyPoints": [
+        "avertir",
+        "danger",
+        "avertisseur sonore"
+      ],
+      "need": 1,
+      "explain": "La nuit, l'appel lumineux remplace le klaxon, interdit sauf danger immédiat.",
+      "fiche": 20
+    },
+    {
+      "id": "21-vi",
+      "category": "VI",
+      "question": "Positionnez la commande pour diriger l'air vers le pare-brise.",
+      "expectedAnswer": "Le candidat sélectionne la position pare-brise (désembuage). La position auto peut être utilisée si le véhicule en est équipé.",
+      "keyPoints": [
+        "pare-brise",
+        "désembuage"
+      ],
+      "explain": "Pour désembuer vite : air dirigé vers le pare-brise, ventilation forte, air chaud et climatisation (elle assèche l'air).",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "frontDefrostBtn"
+            ],
+            "state": {
+              "frontDefrost": true
+            },
+            "prompt": "Dirigez l'air vers le pare-brise"
+          }
+        ],
+        "hint": "Cherchez sur la console centrale le bouton qui montre un pare-brise avec des flèches ondulées."
+      },
+      "fiche": 21
+    },
+    {
+      "id": "21-qser",
+      "category": "QSER",
+      "question": "Citez deux éléments complémentaires permettant un désembuage efficace.",
+      "expectedAnswer": "La commande de vitesse de ventilation, la commande d'air chaud, la climatisation.",
+      "keyPoints": [
+        "ventilation",
+        "air chaud",
+        "climatisation"
+      ],
+      "need": 2,
+      "explain": "La climatisation assèche l'air : elle désembue très vite, même en hiver.",
+      "fiche": 21
+    },
+    {
+      "id": "21-secours",
+      "category": "secours",
+      "question": "Quel est l'objectif du Signal d'Alerte et d'Information des Populations (SAIP) ?",
+      "expectedAnswer": "Avertir la population d'un danger imminent ou d'un événement grave en train de se produire.",
+      "keyPoints": [
+        "avertir",
+        "danger"
+      ],
+      "fiche": 21
+    },
+    {
+      "id": "22-ve",
+      "category": "VE",
+      "question": "Montrez où doit s'effectuer le contrôle du niveau d'huile moteur.",
+      "expectedAnswer": "Le candidat ouvre le capot et montre la jauge à huile. Pas de manipulation exigée. Si le candidat a des difficultés pour ouvrir le capot, l'accompagnateur peut lui indiquer comment procéder.",
+      "keyPoints": [
+        "jauge",
+        "capot"
+      ],
+      "explain": "La jauge a souvent une poignée jaune ou orange. On contrôle moteur froid, véhicule à plat : le niveau doit être entre les repères mini et maxi.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "dipstick"
+            ]
+          }
+        ],
+        "hint": "Cherchez une petite poignée en anneau, jaune ou orange, plantée dans le moteur."
+      },
+      "fiche": 22
+    },
+    {
+      "id": "22-qser",
+      "category": "QSER",
+      "question": "Quel est le principal risque d'un manque d'huile moteur ?",
+      "expectedAnswer": "Une détérioration ou une casse du moteur.",
+      "keyPoints": [
+        "détérioration",
+        "casse"
+      ],
+      "need": 1,
+      "fiche": 22
+    },
+    {
+      "id": "22-secours",
+      "category": "secours",
+      "question": "Comment est diffusée l'alerte émise par le Signal d'Alerte et d'Information aux Populations (SAIP) ?",
+      "expectedAnswer": "Par les sirènes, les médias (Radio France, France Télévisions) et l'application SAIP.",
+      "keyPoints": [
+        "sirènes",
+        "médias",
+        "application"
+      ],
+      "need": 2,
+      "explain": "L'application SAIP n'existe plus : depuis 2022, le dispositif FR-Alert envoie l'alerte directement sur les téléphones de la zone concernée.",
+      "fiche": 22
+    },
+    {
+      "id": "23-vi",
+      "category": "VI",
+      "question": "Montrez le voyant d'alerte signalant un défaut de batterie.",
+      "expectedAnswer": "Le candidat montre le voyant rouge en forme de batterie sur le tableau de bord.",
+      "keyPoints": [
+        "voyant",
+        "batterie"
+      ],
+      "explain": "Ce voyant rouge s'allume au démarrage puis s'éteint. S'il reste allumé moteur tournant, la batterie ne se recharge plus : arrêtez-vous dès que possible.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "batteryLight"
+            ]
+          }
+        ],
+        "hint": "Les voyants sont entre les deux cadrans. Cherchez le pictogramme d'une batterie avec + et −."
+      },
+      "fiche": 23
+    },
+    {
+      "id": "23-qser",
+      "category": "QSER",
+      "question": "Qu'est-ce qui peut provoquer la décharge de la batterie, moteur éteint ?",
+      "expectedAnswer": "Les feux ou les accessoires électriques restés en fonctionnement.",
+      "keyPoints": [
+        "feux",
+        "accessoires"
+      ],
+      "need": 1,
+      "fiche": 23
+    },
+    {
+      "id": "23-secours",
+      "category": "secours",
+      "question": "A partir de quel âge peut-on suivre une formation aux premiers secours ?",
+      "expectedAnswer": "À partir de 10 ans.",
+      "keyPoints": [
+        "10"
+      ],
+      "fiche": 23
+    },
+    {
+      "id": "24-ve",
+      "category": "VE",
+      "question": "Montrez l'emplacement de la batterie du véhicule.",
+      "expectedAnswer": "Le candidat ouvre le capot et montre la batterie. Si le candidat a des difficultés pour ouvrir le capot, l'accompagnateur peut lui indiquer comment procéder.",
+      "keyPoints": [
+        "batterie",
+        "capot"
+      ],
+      "explain": "La batterie est un bloc noir avec deux bornes : + (rouge) et − (noire). Sur certains véhicules elle est cachée sous un cache ou dans le coffre.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "battery"
+            ]
+          }
+        ],
+        "hint": "Cherchez un bloc noir rectangulaire avec deux bornes, une rouge et une noire."
+      },
+      "fiche": 24
+    },
+    {
+      "id": "24-qser",
+      "category": "QSER",
+      "question": "Quelle est la solution en cas de panne de batterie pour démarrer le véhicule sans le déplacer ?",
+      "expectedAnswer": "Brancher une deuxième batterie en parallèle avec des câbles (les « + » ensemble et les « − » ensemble) ou remplacer la batterie.",
+      "keyPoints": [
+        "deuxième batterie",
+        "câbles",
+        "remplacer"
+      ],
+      "need": 1,
+      "fiche": 24
+    },
+    {
+      "id": "24-secours",
+      "category": "secours",
+      "question": "Pourquoi faut-il pratiquer immédiatement une réanimation cardio-pulmonaire sur une victime en arrêt cardiaque ?",
+      "expectedAnswer": "Car les lésions du cerveau surviennent dès les premières minutes.",
+      "keyPoints": [
+        "cerveau",
+        "minutes"
+      ],
+      "fiche": 24
+    },
+    {
+      "id": "25-vi",
+      "category": "VI",
+      "question": "De quelle couleur est le voyant qui indique une défaillance du système de freinage ?",
+      "expectedAnswer": "Rouge.",
+      "keyPoints": [
+        "rouge"
+      ],
+      "explain": "Un voyant rouge signale une anomalie grave ou un danger : il faut s'arrêter dès que possible. Le voyant de frein reste aussi allumé si le frein de parking est serré.",
+      "fiche": 25
+    },
+    {
+      "id": "25-qser",
+      "category": "QSER",
+      "question": "Quel est le risque de circuler avec un frein de parking mal desserré ?",
+      "expectedAnswer": "Une dégradation du système de freinage.",
+      "keyPoints": [
+        "dégradation",
+        "freinage"
+      ],
+      "explain": "Les freins chauffent et s'usent : ils perdent en efficacité. Le voyant de frein reste allumé tant que le frein de parking n'est pas complètement desserré.",
+      "fiche": 25
+    },
+    {
+      "id": "26-ve",
+      "category": "VE",
+      "question": "Contrôlez l'état, la propreté et le fonctionnement des feux de croisement.",
+      "expectedAnswer": "Le candidat vérifie que les feux sont propres, en bon état et qu'ils fonctionnent (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "feux de croisement",
+        "propres",
+        "fonctionnent"
+      ],
+      "explain": "Les feux de croisement éclairent environ 30 m sans éblouir. Ils sont obligatoires la nuit et de jour par mauvaise visibilité.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "lowBeamL",
+              "lowBeamR"
+            ],
+            "all": true,
+            "prompt": "Allumez chaque feu de croisement pour le contrôler"
+          }
+        ],
+        "hint": "Dans chaque bloc optique avant, le feu de croisement est le plus gros, côté extérieur."
+      },
+      "fiche": 26
+    },
+    {
+      "id": "26-qser",
+      "category": "QSER",
+      "question": "Quelles sont les conséquences d'un mauvais réglage des feux de croisement ?",
+      "expectedAnswer": "Une mauvaise vision vers l'avant et un risque d'éblouissement des autres usagers.",
+      "keyPoints": [
+        "vision",
+        "éblouissement"
+      ],
+      "fiche": 26
+    },
+    {
+      "id": "27-vi",
+      "category": "VI",
+      "question": "Montrez le voyant d'alerte signalant une température trop élevée du liquide de refroidissement.",
+      "expectedAnswer": "Le candidat montre le voyant rouge en forme de thermomètre sur le tableau de bord.",
+      "keyPoints": [
+        "voyant",
+        "thermomètre",
+        "température"
+      ],
+      "need": 2,
+      "explain": "S'il s'allume en roulant : arrêtez-vous et coupez le moteur. N'ouvrez jamais le vase d'expansion moteur chaud.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "coolantTempLight"
+            ]
+          }
+        ],
+        "hint": "Le pictogramme est un thermomètre plongé dans un liquide, en rouge."
+      },
+      "fiche": 27
+    },
+    {
+      "id": "27-qser",
+      "category": "QSER",
+      "question": "Quelle est la conséquence d'une température trop élevée du liquide de refroidissement ?",
+      "expectedAnswer": "Une surchauffe ou une casse du moteur.",
+      "keyPoints": [
+        "surchauffe",
+        "casse"
+      ],
+      "need": 1,
+      "fiche": 27
+    },
+    {
+      "id": "27-secours",
+      "category": "secours",
+      "question": "Lors d'un appel avec les services de secours, pourquoi devez-vous attendre que votre correspondant vous autorise à raccrocher ?",
+      "expectedAnswer": "Car il peut nous conseiller et nous guider dans les gestes à faire, ou à ne pas faire, jusqu'à l'arrivée des secours.",
+      "keyPoints": [
+        "conseiller",
+        "guider"
+      ],
+      "need": 1,
+      "fiche": 27
+    },
+    {
+      "id": "28-ve",
+      "category": "VE",
+      "question": "Vérifiez l'état et la propreté des dispositifs réfléchissants.",
+      "expectedAnswer": "Le candidat vérifie que les catadioptres (dispositifs réfléchissants) sont propres et en bon état (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "catadioptres",
+        "propres",
+        "bon état"
+      ],
+      "explain": "Les catadioptres arrière sont rouges et renvoient la lumière des phares des autres usagers, même quand la voiture est éteinte.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "reflectorL",
+              "reflectorR"
+            ],
+            "all": true,
+            "prompt": "Montrez chaque dispositif réfléchissant arrière"
+          }
+        ],
+        "hint": "Ce sont des pièces rouges sans ampoule, en bas du bouclier arrière, aux deux coins."
+      },
+      "fiche": 28
+    },
+    {
+      "id": "28-qser",
+      "category": "QSER",
+      "question": "Quelle est l'utilité des dispositifs réfléchissants ?",
+      "expectedAnswer": "Rendre le véhicule visible la nuit.",
+      "keyPoints": [
+        "visible",
+        "nuit"
+      ],
+      "fiche": 28
+    },
+    {
+      "id": "28-secours",
+      "category": "secours",
+      "question": "A quel moment pouvez-vous mettre fin à un appel avec les secours ?",
+      "expectedAnswer": "Uniquement lorsque notre correspondant nous invite à le faire.",
+      "keyPoints": [
+        "correspondant",
+        "invite"
+      ],
+      "need": 1,
+      "fiche": 28
+    },
+    {
+      "id": "29-vi",
+      "category": "VI",
+      "question": "Montrez le voyant signalant la mauvaise fermeture d'une portière.",
+      "expectedAnswer": "Le candidat montre le voyant représentant un véhicule vu de dessus avec une portière ouverte.",
+      "keyPoints": [
+        "voyant",
+        "portière",
+        "ouverte"
+      ],
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "doorLight"
+            ]
+          }
+        ],
+        "hint": "Cherchez une voiture vue de dessus avec une portière ouverte."
+      },
+      "fiche": 29
+    },
+    {
+      "id": "29-qser",
+      "category": "QSER",
+      "question": "Quelle précaution dois-je prendre pour que les enfants installés à l'arrière ne puissent pas ouvrir leur portière ?",
+      "expectedAnswer": "Actionner la sécurité enfant sur les deux portières arrière.",
+      "keyPoints": [
+        "sécurité enfant",
+        "portières"
+      ],
+      "fiche": 29
+    },
+    {
+      "id": "29-secours",
+      "category": "secours",
+      "question": "Citez les trois manières d'évaluer l'état de conscience d'une victime.",
+      "expectedAnswer": "Lui poser des questions simples (« Vous m'entendez ? »), lui secouer doucement les épaules, lui prendre la main en lui demandant de la serrer.",
+      "keyPoints": [
+        "questions",
+        "épaules",
+        "main"
+      ],
+      "fiche": 29
+    },
+    {
+      "id": "30-ve",
+      "category": "VE",
+      "question": "Contrôlez l'état, la propreté et le fonctionnement des feux de position à l'avant et à l'arrière du véhicule.",
+      "expectedAnswer": "Le candidat vérifie à l'avant et à l'arrière que les feux de position sont propres, en bon état et fonctionnent (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "feux de position",
+        "avant",
+        "arrière",
+        "fonctionnent"
+      ],
+      "explain": "Les feux de position (veilleuses) servent à être vu, pas à voir. Ils s'utilisent seuls à l'arrêt la nuit, sur une route éclairée.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "drlL",
+              "drlR",
+              "tailL",
+              "tailR"
+            ],
+            "all": true,
+            "prompt": "Allumez les feux de position avant et arrière"
+          }
+        ],
+        "hint": "À l'avant : la bande lumineuse en bas de chaque bloc optique. À l'arrière : les feux rouges des deux coins."
+      },
+      "fiche": 30
+    },
+    {
+      "id": "30-qser",
+      "category": "QSER",
+      "question": "Par temps clair, à quelle distance les feux de position doivent-ils être visibles ?",
+      "expectedAnswer": "À 150 mètres.",
+      "keyPoints": [
+        "150"
+      ],
+      "fiche": 30
+    },
+    {
+      "id": "30-secours",
+      "category": "secours",
+      "question": "Quels sont les risques pour une personne en perte de connaissance qui est allongée sur le dos ?",
+      "expectedAnswer": "L'arrêt respiratoire et l'arrêt cardiaque.",
+      "keyPoints": [
+        "respiratoire",
+        "cardiaque"
+      ],
+      "fiche": 30
+    },
+    {
+      "id": "31-vi",
+      "category": "VI",
+      "question": "Actionnez les feux de détresse.",
+      "expectedAnswer": "Le candidat appuie sur le bouton des feux de détresse (triangle rouge) : tous les clignotants et le témoin clignotent.",
+      "keyPoints": [
+        "bouton",
+        "triangle",
+        "détresse"
+      ],
+      "need": 2,
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "hazardBtn"
+            ],
+            "state": {
+              "hazard": true
+            },
+            "prompt": "Allumez les feux de détresse"
+          }
+        ],
+        "hint": "Le bouton porte un triangle rouge, au centre de la planche de bord."
+      },
+      "fiche": 31
+    },
+    {
+      "id": "32-ve",
+      "category": "VE",
+      "question": "Sur le flanc d'un pneumatique, désignez le repère du témoin d'usure de la bande de roulement.",
+      "expectedAnswer": "Le candidat montre sur le flanc le repère (▲ ou TWI) qui indique l'emplacement des témoins d'usure dans les rainures.",
+      "keyPoints": [
+        "repère",
+        "TWI",
+        "flanc"
+      ],
+      "need": 2,
+      "explain": "Les témoins d'usure sont de petits bossages au fond des rainures. Quand la bande de roulement les affleure (1,6 mm), le pneu doit être changé.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "twiFR",
+              "twiFL",
+              "twiRR",
+              "twiRL"
+            ]
+          }
+        ],
+        "hint": "Zoomez sur le flanc d'un pneu, près de la bande de roulement : cherchez un petit triangle ou les lettres TWI."
+      },
+      "fiche": 32
+    },
+    {
+      "id": "32-qser",
+      "category": "QSER",
+      "question": "Qu'est-ce que l'aquaplanage, et quelle peut être sa conséquence ?",
+      "expectedAnswer": "La présence d'un film d'eau entre le pneumatique et la chaussée, qui peut entraîner une perte de contrôle du véhicule.",
+      "keyPoints": [
+        "film d'eau",
+        "perte de contrôle"
+      ],
+      "explain": "Pour l'éviter : pneus en bon état et bien gonflés, et vitesse réduite sur route mouillée.",
+      "fiche": 32
+    },
+    {
+      "id": "33-vi",
+      "category": "VI",
+      "question": "Montrez la commande permettant d'actionner le régulateur de vitesse.",
+      "expectedAnswer": "Le candidat montre la commande du régulateur de vitesse (commodo ou boutons au volant, selon le véhicule).",
+      "keyPoints": [
+        "commande",
+        "régulateur"
+      ],
+      "explain": "Le régulateur maintient une vitesse choisie. Il se coupe en appuyant sur le frein ou l'embrayage.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "cruiseStalk"
+            ]
+          }
+        ],
+        "hint": "Sur ce véhicule, c'est une petite manette à gauche, sous le commodo des feux, avec un pictogramme de compteur."
+      },
+      "fiche": 33
+    },
+    {
+      "id": "33-qser",
+      "category": "QSER",
+      "question": "Sans actionner la commande du régulateur de vitesse, comment le désactiver rapidement ?",
+      "expectedAnswer": "En appuyant sur la pédale de frein ou d'embrayage.",
+      "keyPoints": [
+        "frein",
+        "embrayage"
+      ],
+      "need": 1,
+      "fiche": 33
+    },
+    {
+      "id": "34-ve",
+      "category": "VE",
+      "question": "Ouvrez la trappe à carburant et/ou vérifiez la bonne fermeture du bouchon.",
+      "expectedAnswer": "Le candidat ouvre la trappe à carburant et vérifie que le bouchon est bien fermé.",
+      "keyPoints": [
+        "trappe",
+        "bouchon",
+        "fermé"
+      ],
+      "explain": "Un bouchon mal fermé laisse échapper des vapeurs et du carburant. Le côté de la trappe est indiqué par une petite flèche près de la jauge de carburant.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "fuelFlap"
+            ],
+            "state": {
+              "fuelOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez la trappe à carburant"
+          },
+          {
+            "targets": [
+              "fuelCap"
+            ],
+            "prompt": "Étape 2 — vérifiez le bouchon"
+          }
+        ],
+        "hint": "La trappe est sur le flanc arrière droit, côté trottoir."
+      },
+      "fiche": 34
+    },
+    {
+      "id": "35-vi",
+      "category": "VI",
+      "question": "Sans l'actionner, montrez la commande de l'avertisseur sonore.",
+      "expectedAnswer": "Le candidat montre la commande de l'avertisseur sonore, au centre du volant, sans l'actionner.",
+      "keyPoints": [
+        "centre",
+        "volant"
+      ],
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "horn"
+            ]
+          }
+        ],
+        "hint": "Le klaxon est au centre du volant."
+      },
+      "fiche": 35
+    },
+    {
+      "id": "35-qser",
+      "category": "QSER",
+      "question": "Dans quel cas peut-on utiliser l'avertisseur sonore en agglomération ?",
+      "expectedAnswer": "En cas de danger immédiat.",
+      "keyPoints": [
+        "danger immédiat"
+      ],
+      "fiche": 35
+    },
+    {
+      "id": "35-secours",
+      "category": "secours",
+      "question": "Pourquoi ne faut-il pas laisser une personne en perte de connaissance allongée sur le dos ?",
+      "expectedAnswer": "Car elle risque de s'étouffer, avec les liquides présents dans la gorge ou la chute de la langue en arrière.",
+      "keyPoints": [
+        "étouffement",
+        "liquides",
+        "langue"
+      ],
+      "need": 2,
+      "explain": "D'où la position latérale de sécurité : sur le côté, les liquides s'écoulent par la bouche.",
+      "fiche": 35
+    },
+    {
+      "id": "36-ve",
+      "category": "VE",
+      "question": "Montrez où s'effectue le remplissage de l'huile moteur.",
+      "expectedAnswer": "Le candidat ouvre le capot et montre le bouchon de remplissage d'huile. Si le candidat a des difficultés pour ouvrir le capot, l'accompagnateur peut lui indiquer comment procéder.",
+      "keyPoints": [
+        "bouchon",
+        "huile",
+        "capot"
+      ],
+      "explain": "Le bouchon de remplissage porte le pictogramme d'une burette d'huile. À ne pas confondre avec la jauge, qui sert seulement à contrôler le niveau.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "oilCap"
+            ]
+          }
+        ],
+        "hint": "Cherchez un bouchon sur le dessus du moteur, avec le pictogramme d'une burette."
+      },
+      "fiche": 36
+    },
+    {
+      "id": "36-secours",
+      "category": "secours",
+      "question": "L'utilisation d'un Défibrillateur Automatisé (DAE) sur une victime qui n'est pas en arrêt cardiaque présente-t-elle un risque ?",
+      "expectedAnswer": "Non : le défibrillateur ne délivre un choc que si la victime est en arrêt cardiaque.",
+      "keyPoints": [
+        "non"
+      ],
+      "explain": "Le DAE analyse lui-même le rythme du cœur et guide la personne à la voix : n'importe qui peut l'utiliser.",
+      "fiche": 36
+    },
+    {
+      "id": "37-vi",
+      "category": "VI",
+      "question": "Montrez la commande permettant de désactiver l'airbag du passager avant.",
+      "expectedAnswer": "Le candidat montre la commande de désactivation de l'airbag passager (souvent une serrure à clé dans la boîte à gants ou sur le côté de la planche de bord).",
+      "keyPoints": [
+        "commande",
+        "airbag",
+        "clé"
+      ],
+      "need": 2,
+      "explain": "Une fois l'airbag désactivé, un témoin « airbag passager OFF » s'allume. Pensez à le réactiver quand l'enfant n'est plus installé dos à la route.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "airbagSwitch"
+            ]
+          }
+        ],
+        "hint": "Sur ce véhicule, la serrure à clé est au fond de la boîte à gants."
+      },
+      "fiche": 37
+    },
+    {
+      "id": "37-qser",
+      "category": "QSER",
+      "question": "Dans quelle situation doit-on désactiver l'airbag du passager avant ?",
+      "expectedAnswer": "Lors du transport d'un enfant à l'avant dans un siège auto installé dos à la route.",
+      "keyPoints": [
+        "enfant",
+        "dos à la route"
+      ],
+      "explain": "Un airbag qui se déclenche contre un siège dos à la route peut gravement blesser l'enfant.",
+      "fiche": 37
+    },
+    {
+      "id": "38-ve",
+      "category": "VE",
+      "question": "A l'aide de la plaque indicative, donnez la pression préconisée pour les pneumatiques arrières, véhicule chargé.",
+      "expectedAnswer": "Le candidat lit sur la plaque (montant de portière, trappe à carburant ou notice) la pression indiquée pour les pneumatiques arrière en charge.",
+      "keyPoints": [
+        "plaque",
+        "arrière",
+        "chargé",
+        "pression"
+      ],
+      "need": 3,
+      "explain": "La plaque donne des pressions différentes pour l'avant et l'arrière, à vide et en charge. On les contrôle pneus froids.",
+      "fiche": 38
+    },
+    {
+      "id": "38-qser",
+      "category": "QSER",
+      "question": "À quelle fréquence est-il préconisé de vérifier la pression des pneumatiques ?",
+      "expectedAnswer": "Tous les mois, et avant chaque long trajet.",
+      "keyPoints": [
+        "mois",
+        "long trajet"
+      ],
+      "need": 1,
+      "explain": "On contrôle la pression pneus froids : après quelques kilomètres, la pression lue est faussée.",
+      "fiche": 38
+    },
+    {
+      "id": "39-vi",
+      "category": "VI",
+      "question": "Montrez le voyant signalant l'absence de bouclage de la ceinture de sécurité du conducteur.",
+      "expectedAnswer": "Le candidat montre le témoin rouge représentant un personnage avec sa ceinture.",
+      "keyPoints": [
+        "voyant",
+        "ceinture"
+      ],
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "seatbeltLight"
+            ]
+          }
+        ],
+        "hint": "Cherchez un personnage assis avec une ceinture en diagonale."
+      },
+      "fiche": 39
+    },
+    {
+      "id": "39-qser",
+      "category": "QSER",
+      "question": "En règle générale, à partir de quel âge un enfant peut-il être installé sur le siège passager avant du véhicule ?",
+      "expectedAnswer": "10 ans.",
+      "keyPoints": [
+        "10"
+      ],
+      "explain": "Avant 10 ans, un enfant peut voyager à l'avant seulement dans un siège adapté installé dos à la route (airbag désactivé), ou si les places arrière sont absentes ou déjà occupées par des enfants.",
+      "fiche": 39
+    },
+    {
+      "id": "40-ve",
+      "category": "VE",
+      "question": "Vérifiez le fonctionnement de l'éclairage de la plaque d'immatriculation à l'arrière.",
+      "expectedAnswer": "Le candidat vérifie que l'éclairage de la plaque arrière fonctionne (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "éclairage",
+        "plaque",
+        "fonctionne"
+      ],
+      "explain": "La plaque arrière doit être lisible la nuit : elle s'éclaire en même temps que les feux de position.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "plateLight"
+            ],
+            "prompt": "Allumez l'éclairage de la plaque arrière"
+          }
+        ],
+        "hint": "La petite lampe est juste au-dessus de la plaque arrière."
+      },
+      "fiche": 40
+    },
+    {
+      "id": "40-qser",
+      "category": "QSER",
+      "question": "Un défaut d'éclairage de la plaque arrière lors du contrôle technique entraîne-t-il une contre-visite ?",
+      "expectedAnswer": "Oui.",
+      "keyPoints": [
+        "oui"
+      ],
+      "fiche": 40
+    },
+    {
+      "id": "41-vi",
+      "category": "VI",
+      "question": "Vérifiez la présence de l'attestation d'assurance du véhicule et de sa vignette sur le pare-brise.",
+      "expectedAnswer": "Le candidat montre l'attestation d'assurance (en général dans la boîte à gants).",
+      "keyPoints": [
+        "attestation",
+        "assurance",
+        "boîte à gants"
+      ],
+      "need": 2,
+      "explain": "Depuis le 1er avril 2024, la vignette verte collée sur le pare-brise n'existe plus : les forces de l'ordre vérifient l'assurance dans le fichier des véhicules assurés.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "insurance"
+            ]
+          }
+        ],
+        "hint": "Les papiers du véhicule sont dans la boîte à gants. La vignette verte n'existe plus depuis 2024."
+      },
+      "fiche": 41
+    },
+    {
+      "id": "41-secours",
+      "category": "secours",
+      "question": "Qu'est ce qu'une hémorragie ?",
+      "expectedAnswer": "Une perte de sang abondante et prolongée qui ne s'arrête pas : elle imbibe un mouchoir en quelques secondes.",
+      "keyPoints": [
+        "perte de sang",
+        "arrête"
+      ],
+      "fiche": 41
+    },
+    {
+      "id": "42-ve",
+      "category": "VE",
+      "question": "Indiquez où se situe la sécurité enfant sur l'une des portières à l'arrière du véhicule.",
+      "expectedAnswer": "Sur la tranche de la portière arrière, visible portière ouverte (petit levier ou fente à tourner avec la clé).",
+      "keyPoints": [
+        "tranche",
+        "portière",
+        "ouverte"
+      ],
+      "need": 2,
+      "explain": "Une fois enclenchée, la sécurité enfant empêche d'ouvrir la portière depuis l'intérieur. Elle s'ouvre toujours depuis l'extérieur.",
+      "fiche": 42
+    },
+    {
+      "id": "42-qser",
+      "category": "QSER",
+      "question": "Si la sécurité enfant est enclenchée, est-il possible d'ouvrir la portière arrière depuis l'extérieur ?",
+      "expectedAnswer": "Oui.",
+      "keyPoints": [
+        "oui"
+      ],
+      "explain": "La sécurité enfant bloque seulement l'ouverture depuis l'intérieur.",
+      "fiche": 42
+    },
+    {
+      "id": "42-secours",
+      "category": "secours",
+      "question": "Quels sont les risques pour une personne victime d'une hémorragie ?",
+      "expectedAnswer": "Une détresse circulatoire ou un arrêt cardiaque.",
+      "keyPoints": [
+        "détresse circulatoire",
+        "arrêt cardiaque"
+      ],
+      "need": 1,
+      "fiche": 42
+    },
+    {
+      "id": "43-vi",
+      "category": "VI",
+      "question": "Allumez le(s) feu(x) de brouillard arrière(s) et montrez le voyant correspondant.",
+      "expectedAnswer": "Le candidat allume le feu de brouillard arrière et montre le témoin orange correspondant.",
+      "keyPoints": [
+        "allume",
+        "brouillard",
+        "voyant"
+      ],
+      "explain": "Le feu de brouillard arrière ne s'allume qu'avec les feux de croisement. Son témoin est orange.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "rearFogBtn"
+            ],
+            "state": {
+              "rearFog": true
+            },
+            "prompt": "Étape 1 — allumez le feu de brouillard arrière"
+          },
+          {
+            "targets": [
+              "fogLight"
+            ],
+            "prompt": "Étape 2 — montrez le témoin qui s'est allumé"
+          }
+        ],
+        "hint": "Le bouton est sur la console centrale : un phare tourné vers la droite, avec des traits barrés d'une vague."
+      },
+      "fiche": 43
+    },
+    {
+      "id": "43-qser",
+      "category": "QSER",
+      "question": "Pouvez-vous utiliser les feux de brouillard arrière par forte pluie ?",
+      "expectedAnswer": "Non.",
+      "keyPoints": [
+        "non"
+      ],
+      "explain": "Ils sont réservés au brouillard et à la neige. Par forte pluie, on utilise les feux de croisement (et éventuellement les feux de brouillard avant).",
+      "fiche": 43
+    },
+    {
+      "id": "43-secours",
+      "category": "secours",
+      "question": "Quels sont les signes d'un arrêt cardiaque ?",
+      "expectedAnswer": "La victime ne répond pas, ne réagit pas et ne respire pas (ou respire de façon anormale).",
+      "keyPoints": [
+        "répond",
+        "réagit",
+        "respire"
+      ],
+      "fiche": 43
+    },
+    {
+      "id": "44-ve",
+      "category": "VE",
+      "question": "Avec l'assistance de l'accompagnateur, contrôlez l'état, la propreté et le fonctionnement du ou des feux de recul.",
+      "expectedAnswer": "Avec l'accompagnateur qui enclenche la marche arrière, le candidat vérifie que le feu de recul est propre, en bon état et fonctionne.",
+      "keyPoints": [
+        "feu de recul",
+        "marche arrière",
+        "fonctionne"
+      ],
+      "need": 2,
+      "explain": "Le feu de recul est blanc. Il s'allume seul quand on enclenche la marche arrière : il faut quelqu'un au volant pour le vérifier.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "reverse"
+            ],
+            "prompt": "Contrôlez le feu de recul (l'accompagnateur passe la marche arrière)"
+          }
+        ],
+        "hint": "C'est le feu blanc en bas du bouclier arrière, côté trottoir."
+      },
+      "fiche": 44
+    },
+    {
+      "id": "44-qser",
+      "category": "QSER",
+      "question": "Quelles sont les deux utilités des feux de recul ?",
+      "expectedAnswer": "Éclairer la zone de recul la nuit et avertir les autres usagers de la manœuvre.",
+      "keyPoints": [
+        "éclairer",
+        "avertir"
+      ],
+      "fiche": 44
+    },
+    {
+      "id": "44-secours",
+      "category": "secours",
+      "question": "Qu'est ce qu'un défibrillateur automatisé externe (DAE) ?",
+      "expectedAnswer": "Un appareil qui peut rétablir une activité cardiaque normale chez une victime en arrêt cardiaque.",
+      "keyPoints": [
+        "appareil",
+        "activité cardiaque",
+        "arrêt cardiaque"
+      ],
+      "need": 2,
+      "fiche": 44
+    },
+    {
+      "id": "45-vi",
+      "category": "VI",
+      "question": "Montrez comment régler la hauteur de l'appui-tête du siège conducteur.",
+      "expectedAnswer": "Le candidat appuie sur le bouton à la base de l'appui-tête et le fait coulisser : le haut de l'appui-tête doit arriver au niveau du haut de la tête.",
+      "keyPoints": [
+        "bouton",
+        "coulisser",
+        "haut de la tête"
+      ],
+      "need": 2,
+      "explain": "Un appui-tête trop bas aggrave le « coup du lapin » en cas de choc arrière.",
+      "fiche": 45
+    },
+    {
+      "id": "45-qser",
+      "category": "QSER",
+      "question": "Quelle est l'utilité de l'appui-tête ?",
+      "expectedAnswer": "Retenir le mouvement de la tête en cas de choc et limiter les blessures.",
+      "keyPoints": [
+        "tête",
+        "choc",
+        "blessures"
+      ],
+      "need": 2,
+      "fiche": 45
+    },
+    {
+      "id": "46-ve",
+      "category": "VE",
+      "question": "Avec l'assistance de l'accompagnateur, contrôlez l'état, la propreté et le fonctionnement des feux de stop.",
+      "expectedAnswer": "Avec l'accompagnateur qui appuie sur la pédale de frein, le candidat vérifie que les feux de stop (dont le troisième feu stop) sont propres, en bon état et fonctionnent.",
+      "keyPoints": [
+        "feux de stop",
+        "frein",
+        "fonctionnent"
+      ],
+      "need": 2,
+      "explain": "Il y a trois feux stop : un à chaque coin arrière et un en haut de la lunette.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "tailL",
+              "tailR",
+              "stop3"
+            ],
+            "all": true,
+            "prompt": "Contrôlez les trois feux stop (l'accompagnateur freine)"
+          }
+        ],
+        "hint": "Deux feux stop aux coins arrière, et un troisième en haut de la lunette arrière."
+      },
+      "fiche": 46
+    },
+    {
+      "id": "46-qser",
+      "category": "QSER",
+      "question": "Quelle est la conséquence en cas de panne des feux de stop ?",
+      "expectedAnswer": "Un manque d'information pour les usagers qui suivent et un risque de collision.",
+      "keyPoints": [
+        "information",
+        "collision"
+      ],
+      "fiche": 46
+    },
+    {
+      "id": "47-vi",
+      "category": "VI",
+      "question": "De quelle couleur est le voyant qui indique au conducteur que le feu de brouillard arrière est allumé ?",
+      "expectedAnswer": "Orange.",
+      "keyPoints": [
+        "orange"
+      ],
+      "explain": "Le témoin de feu de brouillard avant est vert, celui de feu de brouillard arrière est orange.",
+      "fiche": 47
+    },
+    {
+      "id": "47-qser",
+      "category": "QSER",
+      "question": "Quelle est la différence entre un voyant orange et un voyant rouge ?",
+      "expectedAnswer": "Rouge : une anomalie de fonctionnement ou un danger. Orange : un élément important à surveiller.",
+      "keyPoints": [
+        "rouge",
+        "danger",
+        "orange"
+      ],
+      "explain": "Un voyant rouge impose de s'arrêter dès que possible. Un voyant orange signale une alerte : à faire vérifier rapidement.",
+      "fiche": 47
+    },
+    {
+      "id": "47-secours",
+      "category": "secours",
+      "question": "Qu'est ce qu'un arrêt cardiaque ?",
+      "expectedAnswer": "Le cœur ne fonctionne plus, ou fonctionne de façon anarchique.",
+      "keyPoints": [
+        "fonctionne plus",
+        "anarchique"
+      ],
+      "need": 1,
+      "fiche": 47
+    },
+    {
+      "id": "48-ve",
+      "category": "VE",
+      "question": "Ouvrez et refermez le capot, puis vérifiez sa bonne fermeture.",
+      "expectedAnswer": "Le candidat ouvre le capot, le referme en le laissant retomber, puis vérifie qu'il est bien verrouillé en essayant de le soulever.",
+      "keyPoints": [
+        "ouvre",
+        "referme",
+        "verrouillé"
+      ],
+      "explain": "Laissez retomber le capot d'une vingtaine de centimètres plutôt que de le pousser : c'est ce qui enclenche la serrure. Essayez ensuite de soulever le bord avant.",
+      "interaction": {
+        "scene": "engine",
+        "init": {
+          "hoodOpen": false
+        },
+        "steps": [
+          {
+            "targets": [
+              "hood"
+            ],
+            "state": {
+              "hoodOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez le capot"
+          },
+          {
+            "targets": [
+              "hood"
+            ],
+            "state": {
+              "hoodOpen": false
+            },
+            "prompt": "Étape 2 — refermez-le"
+          },
+          {
+            "targets": [
+              "hoodEdge"
+            ],
+            "state": {
+              "hoodChecked": true
+            },
+            "prompt": "Étape 3 — vérifiez qu'il est bien verrouillé"
+          }
+        ],
+        "hint": "Cliquez sur le capot pour l'ouvrir puis le refermer, puis sur son bord avant pour vérifier la fermeture."
+      },
+      "fiche": 48
+    },
+    {
+      "id": "48-qser",
+      "category": "QSER",
+      "question": "En roulant, quel est le risque d'une mauvaise fermeture du capot ?",
+      "expectedAnswer": "Le capot peut s'ouvrir en roulant et entraîner un accident.",
+      "keyPoints": [
+        "ouverture",
+        "accident"
+      ],
+      "fiche": 48
+    },
+    {
+      "id": "48-secours",
+      "category": "secours",
+      "question": "Quel est le risque principal d'un arrêt cardiaque sans intervention des secours ?",
+      "expectedAnswer": "La mort de la victime, en quelques minutes.",
+      "keyPoints": [
+        "mort",
+        "minutes"
+      ],
+      "need": 1,
+      "fiche": 48
+    },
+    {
+      "id": "49-vi",
+      "category": "VI",
+      "question": "Montrez la commande de recyclage de l'air.",
+      "expectedAnswer": "Le candidat montre le bouton de recyclage de l'air (voiture avec une flèche qui tourne en rond).",
+      "keyPoints": [
+        "bouton",
+        "recyclage"
+      ],
+      "explain": "Le recyclage coupe l'entrée d'air extérieur : utile dans un tunnel ou derrière un camion qui fume, mais pas trop longtemps.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "recircBtn"
+            ]
+          }
+        ],
+        "hint": "Cherchez une voiture avec une flèche qui tourne en rond, sur la console centrale."
+      },
+      "fiche": 49
+    },
+    {
+      "id": "49-qser",
+      "category": "QSER",
+      "question": "Quel peut être le risque de maintenir le recyclage de l'air de manière prolongée ?",
+      "expectedAnswer": "Une mauvaise visibilité due à la buée qui apparaît sur les vitres.",
+      "keyPoints": [
+        "buée",
+        "visibilité"
+      ],
+      "need": 1,
+      "fiche": 49
+    },
+    {
+      "id": "50-qser",
+      "category": "QSER",
+      "question": "Quel est le principal risque d'une absence de liquide lave-glace ?",
+      "expectedAnswer": "Une mauvaise visibilité.",
+      "keyPoints": [
+        "visibilité"
+      ],
+      "fiche": 50
+    },
+    {
+      "id": "51-vi",
+      "category": "VI",
+      "question": "Allumez les feux de route et montrez le voyant correspondant.",
+      "expectedAnswer": "Le candidat allume les feux de route et montre le témoin bleu correspondant.",
+      "keyPoints": [
+        "feux de route",
+        "voyant",
+        "bleu"
+      ],
+      "need": 2,
+      "explain": "Le témoin des feux de route est bleu. On les allume en poussant le commodo des feux vers le tableau de bord (selon les véhicules).",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "lightStalk"
+            ],
+            "state": {
+              "highBeam": true
+            },
+            "prompt": "Étape 1 — allumez les feux de route"
+          },
+          {
+            "targets": [
+              "highBeamLight"
+            ],
+            "prompt": "Étape 2 — montrez le témoin qui s'est allumé"
+          }
+        ],
+        "hint": "Les feux se commandent avec le commodo à gauche du volant."
+      },
+      "fiche": 51
+    },
+    {
+      "id": "51-qser",
+      "category": "QSER",
+      "question": "Quel est le risque de maintenir les feux de route lors d'un croisement avec d'autres usagers ?",
+      "expectedAnswer": "Un risque d'éblouissement des autres usagers.",
+      "keyPoints": [
+        "éblouissement"
+      ],
+      "fiche": 51
+    },
+    {
+      "id": "52-ve",
+      "category": "VE",
+      "question": "Vérifiez l'état, la propreté et le fonctionnement des feux diurnes.",
+      "expectedAnswer": "Le candidat vérifie que les feux diurnes sont propres, en bon état et fonctionnent (toute anomalie doit être signalée).",
+      "keyPoints": [
+        "feux diurnes",
+        "propres",
+        "fonctionnent"
+      ],
+      "explain": "Les feux diurnes s'allument automatiquement au démarrage. Ils ne remplacent pas les feux de croisement la nuit : ils n'éclairent pas la route et n'allument pas l'arrière.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "drlL",
+              "drlR"
+            ],
+            "all": true,
+            "prompt": "Allumez chaque feu diurne pour le contrôler"
+          }
+        ],
+        "hint": "Les feux diurnes sont les bandes lumineuses en bas des blocs optiques avant."
+      },
+      "fiche": 52
+    },
+    {
+      "id": "52-qser",
+      "category": "QSER",
+      "question": "Quelle est l'utilité des feux diurnes ?",
+      "expectedAnswer": "Rendre le véhicule plus visible le jour.",
+      "keyPoints": [
+        "visible",
+        "jour"
+      ],
+      "fiche": 52
+    },
+    {
+      "id": "53-vi",
+      "category": "VI",
+      "question": "Vérifiez la présence du constat amiable dans le véhicule.",
+      "expectedAnswer": "Le candidat montre le constat amiable, en général rangé dans la boîte à gants.",
+      "keyPoints": [
+        "constat",
+        "boîte à gants"
+      ],
+      "explain": "Le constat se remplit sur place avec l'autre conducteur. Chacun en garde un exemplaire et l'envoie à son assureur sous 5 jours ouvrés.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "constat"
+            ]
+          }
+        ],
+        "hint": "Ouvrez la boîte à gants : c'est un document bleu et jaune."
+      },
+      "fiche": 53
+    },
+    {
+      "id": "53-qser",
+      "category": "QSER",
+      "question": "En cas d'accident, dans quel délai le constat amiable doit-il être transmis à l'assureur ?",
+      "expectedAnswer": "Dans les 5 jours (ouvrés).",
+      "keyPoints": [
+        "5",
+        "jours"
+      ],
+      "fiche": 53
+    },
+    {
+      "id": "54-ve",
+      "category": "VE",
+      "question": "Vérifiez la présence du triangle de pré-signalisation.",
+      "expectedAnswer": "Le candidat montre le triangle de pré-signalisation, en général rangé dans le coffre.",
+      "keyPoints": [
+        "triangle",
+        "coffre"
+      ],
+      "explain": "Le triangle doit être accessible rapidement : évitez de le ranger sous les bagages.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "tailgate"
+            ],
+            "state": {
+              "trunkOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez le coffre"
+          },
+          {
+            "targets": [
+              "triangle"
+            ],
+            "prompt": "Étape 2 — montrez le triangle"
+          }
+        ],
+        "hint": "Le triangle est dans le coffre, dans une housse rouge."
+      },
+      "fiche": 54
+    },
+    {
+      "id": "54-qser",
+      "category": "QSER",
+      "question": "Utilise-t-on le triangle de pré-signalisation sur autoroute ?",
+      "expectedAnswer": "Non.",
+      "keyPoints": [
+        "non"
+      ],
+      "explain": "Sur autoroute, marcher sur la voie pour poser le triangle est trop dangereux. On enfile le gilet, on passe derrière la glissière et on alerte.",
+      "fiche": 54
+    },
+    {
+      "id": "56-ve",
+      "category": "VE",
+      "question": "Montrez où s'effectue le changement d'une ampoule à l'avant du véhicule.",
+      "expectedAnswer": "Le candidat ouvre le capot et montre l'arrière des blocs optiques avant, où l'on accède aux ampoules. Si le candidat a des difficultés pour ouvrir le capot, l'accompagnateur peut lui indiquer comment procéder.",
+      "keyPoints": [
+        "capot",
+        "arrière",
+        "blocs optiques"
+      ],
+      "need": 2,
+      "explain": "On retire un cache en caoutchouc à l'arrière du bloc optique pour accéder à l'ampoule. Sur certains véhicules, le changement se fait par le passage de roue.",
+      "interaction": {
+        "scene": "engine",
+        "steps": [
+          {
+            "targets": [
+              "bulbCovers"
+            ]
+          }
+        ],
+        "hint": "Regardez tout à l'avant du compartiment moteur, derrière les phares."
+      },
+      "fiche": 56
+    },
+    {
+      "id": "56-qser",
+      "category": "QSER",
+      "question": "Quelles sont les conséquences en cas de panne d'un feu de croisement ?",
+      "expectedAnswer": "Une mauvaise visibilité et le risque d'être confondu avec un deux-roues.",
+      "keyPoints": [
+        "visibilité",
+        "deux-roues"
+      ],
+      "fiche": 56
+    },
+    {
+      "id": "57-vi",
+      "category": "VI",
+      "question": "Si le véhicule en est équipé, montrez la commande du limiteur de vitesse.",
+      "expectedAnswer": "Le candidat montre la commande du limiteur de vitesse (commodo ou boutons au volant, selon le véhicule).",
+      "keyPoints": [
+        "commande",
+        "limiteur"
+      ],
+      "explain": "Le limiteur empêche de dépasser la vitesse programmée. On peut le dépasser volontairement en enfonçant franchement l'accélérateur (point dur).",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "cruiseStalk"
+            ]
+          }
+        ],
+        "hint": "Sur ce véhicule, régulateur et limiteur partagent la même manette, sous le commodo des feux."
+      },
+      "fiche": 57
+    },
+    {
+      "id": "57-qser",
+      "category": "QSER",
+      "question": "Quelle est l'utilité d'un limiteur de vitesse ?",
+      "expectedAnswer": "Ne pas dépasser la vitesse programmée par le conducteur.",
+      "keyPoints": [
+        "dépasser",
+        "vitesse"
+      ],
+      "fiche": 57
+    },
+    {
+      "id": "58-ve",
+      "category": "VE",
+      "question": "Montrez où s'effectue le changement d'une ampoule à l'arrière du véhicule.",
+      "expectedAnswer": "Le candidat ouvre le coffre et montre les trappes d'accès derrière les feux arrière.",
+      "keyPoints": [
+        "coffre",
+        "trappe",
+        "feux arrière"
+      ],
+      "need": 2,
+      "explain": "Les ampoules arrière se changent depuis le coffre : on retire une trappe ou une garniture derrière le bloc de feux.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "tailgate"
+            ],
+            "state": {
+              "trunkOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez le coffre"
+          },
+          {
+            "targets": [
+              "tailAccess"
+            ],
+            "prompt": "Étape 2 — montrez où l'on accède aux ampoules"
+          }
+        ],
+        "hint": "Ouvrez le hayon et regardez les flancs du coffre, derrière les feux."
+      },
+      "fiche": 58
+    },
+    {
+      "id": "58-qser",
+      "category": "QSER",
+      "question": "Quelles sont les conséquences en cas de panne d'un feu de position arrière ?",
+      "expectedAnswer": "Être mal vu des autres usagers et un risque de collision.",
+      "keyPoints": [
+        "mal vu",
+        "collision"
+      ],
+      "need": 1,
+      "fiche": 58
+    },
+    {
+      "id": "59-vi",
+      "category": "VI",
+      "question": "Faites fonctionner l'essuie-glace arrière du véhicule.",
+      "expectedAnswer": "Le candidat met en marche l'essuie-glace arrière.",
+      "keyPoints": [
+        "essuie-glace",
+        "arrière"
+      ],
+      "explain": "L'essuie-glace arrière se commande souvent en tournant la bague au bout du commodo d'essuie-glace, ou en le poussant.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "rearWiperSwitch"
+            ],
+            "state": {
+              "rearWiper": true
+            },
+            "prompt": "Mettez l'essuie-glace arrière en marche"
+          }
+        ],
+        "hint": "Tournez la bague au bout du commodo des essuie-glaces (à droite du volant)."
+      },
+      "fiche": 59
+    },
+    {
+      "id": "59-qser",
+      "category": "QSER",
+      "question": "Pour une bonne visibilité vers l'arrière, en plus de l'utilisation de l'essuie-glace, quelle commande pouvez-vous actionner par temps de pluie ?",
+      "expectedAnswer": "La commande de désembuage (ou dégivrage) de la lunette arrière.",
+      "keyPoints": [
+        "désembuage",
+        "dégivrage"
+      ],
+      "need": 1,
+      "fiche": 59
+    },
+    {
+      "id": "60-ve",
+      "category": "VE",
+      "question": "Ouvrez et refermez le coffre, puis vérifiez sa bonne fermeture.",
+      "expectedAnswer": "Le candidat ouvre le coffre, le referme puis vérifie qu'il est bien fermé.",
+      "keyPoints": [
+        "ouvre",
+        "referme",
+        "fermé"
+      ],
+      "explain": "Un coffre mal fermé peut s'ouvrir en roulant et laisser tomber son contenu. Le tableau de bord affiche souvent un voyant d'ouvrant.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "tailgate"
+            ],
+            "state": {
+              "trunkOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez le coffre"
+          },
+          {
+            "targets": [
+              "tailgate"
+            ],
+            "state": {
+              "trunkOpen": false
+            },
+            "prompt": "Étape 2 — refermez-le"
+          },
+          {
+            "targets": [
+              "tailgateHandle"
+            ],
+            "state": {
+              "trunkChecked": true
+            },
+            "prompt": "Étape 3 — vérifiez qu'il est bien fermé"
+          }
+        ],
+        "hint": "Cliquez sur le hayon pour l'ouvrir puis le refermer, puis sur sa poignée pour vérifier la fermeture."
+      },
+      "fiche": 60
+    },
+    {
+      "id": "60-qser",
+      "category": "QSER",
+      "question": "Lorsque vous transportez un poids important dans le coffre, quelles sont les précautions à prendre en ce qui concerne les pneumatiques et l'éclairage avant ?",
+      "expectedAnswer": "Augmenter la pression des pneumatiques et régler la hauteur des feux avant.",
+      "keyPoints": [
+        "pression",
+        "hauteur des feux"
+      ],
+      "explain": "La plaque de pression indique des valeurs « en charge ». Un coffre chargé lève l'avant : les feux doivent être abaissés.",
+      "fiche": 60
+    },
+    {
+      "id": "61-vi",
+      "category": "VI",
+      "question": "Indiquez où se situe les attaches de type Isofix dans le véhicule.",
+      "expectedAnswer": "Les attaches Isofix sont entre l'assise et le dossier des sièges arrière (parfois aussi sur le siège passager avant), souvent signalées par une étiquette.",
+      "keyPoints": [
+        "entre",
+        "assise",
+        "dossier",
+        "sièges arrière"
+      ],
+      "need": 2,
+      "explain": "Les attaches de type Isofix sont obligatoires sur les véhicules neufs depuis 2011. Elles permettent de fixer le siège enfant directement à la caisse.",
+      "fiche": 61
+    },
+    {
+      "id": "61-qser",
+      "category": "QSER",
+      "question": "Peut-on fixer tous les sièges enfant sur des attaches de type Isofix ?",
+      "expectedAnswer": "Non, uniquement ceux qui sont compatibles avec ce type d'attache.",
+      "keyPoints": [
+        "non",
+        "compatibles"
+      ],
+      "need": 1,
+      "fiche": 61
+    },
+    {
+      "id": "62-qser",
+      "category": "QSER",
+      "question": "Quels sont les risques de circuler avec des objets sur la plage arrière ?",
+      "expectedAnswer": "Une mauvaise visibilité vers l'arrière et un risque de projection des objets en cas de freinage brusque ou de choc.",
+      "keyPoints": [
+        "visibilité",
+        "projection"
+      ],
+      "fiche": 62
+    },
+    {
+      "id": "63-vi",
+      "category": "VI",
+      "question": "Montrez sur le tableau de bord le voyant indiquant une baisse de pression d'air d'un pneumatique.",
+      "expectedAnswer": "Le candidat montre le voyant orange en forme de coupe de pneu avec un point d'exclamation.",
+      "keyPoints": [
+        "voyant",
+        "pneu"
+      ],
+      "explain": "Ce voyant est obligatoire sur les véhicules neufs depuis le 1er novembre 2014. S'il s'allume, contrôlez la pression des pneus au plus vite.",
+      "interaction": {
+        "scene": "cockpit",
+        "steps": [
+          {
+            "targets": [
+              "tpmsLight"
+            ]
+          }
+        ],
+        "hint": "Le pictogramme ressemble à un pneu vu en coupe avec un « ! » au centre."
+      },
+      "fiche": 63
+    },
+    {
+      "id": "64-ve",
+      "category": "VE",
+      "question": "Procédez à l'ouverture du capot puis à sa fermeture en vous assurant de son verrouillage.",
+      "expectedAnswer": "Le candidat ouvre le capot (commande intérieure puis crochet de sécurité), le referme et vérifie qu'il est bien verrouillé en essayant de le soulever.",
+      "keyPoints": [
+        "ouvre",
+        "referme",
+        "verrouillé"
+      ],
+      "explain": "Le capot a deux sécurités : la commande dans l'habitacle, puis un crochet sous le bord avant. Une fois refermé, essayez de soulever le bord avant.",
+      "interaction": {
+        "scene": "engine",
+        "init": {
+          "hoodOpen": false
+        },
+        "steps": [
+          {
+            "targets": [
+              "hood"
+            ],
+            "state": {
+              "hoodOpen": true
+            },
+            "prompt": "Étape 1 — ouvrez le capot"
+          },
+          {
+            "targets": [
+              "hood"
+            ],
+            "state": {
+              "hoodOpen": false
+            },
+            "prompt": "Étape 2 — refermez-le"
+          },
+          {
+            "targets": [
+              "hoodEdge"
+            ],
+            "state": {
+              "hoodChecked": true
+            },
+            "prompt": "Étape 3 — assurez-vous qu'il est verrouillé"
+          }
+        ],
+        "hint": "Cliquez sur le capot pour l'ouvrir puis le refermer, puis sur son bord avant pour vérifier le verrouillage."
+      },
+      "fiche": 64
+    },
+    {
+      "id": "64-qser",
+      "category": "QSER",
+      "question": "Pour un capot s'ouvrant depuis l'avant du véhicule, quelle est l'utilité du dispositif de sécurité ?",
+      "expectedAnswer": "Empêcher l'ouverture du capot en circulation s'il est mal verrouillé.",
+      "keyPoints": [
+        "ouverture",
+        "circulation"
+      ],
+      "fiche": 64
+    },
+    {
+      "id": "66-ve",
+      "category": "VE",
+      "question": "Montrez où se situent les gicleurs de lave-glace avant.",
+      "expectedAnswer": "Le candidat montre les gicleurs, sur le capot au pied du pare-brise (ou sous les bras d'essuie-glace).",
+      "keyPoints": [
+        "capot",
+        "pare-brise"
+      ],
+      "explain": "Des gicleurs bouchés empêchent de nettoyer le pare-brise. Une aiguille fine permet de les déboucher.",
+      "interaction": {
+        "scene": "exterior",
+        "steps": [
+          {
+            "targets": [
+              "washerJets"
+            ]
+          }
+        ],
+        "hint": "Regardez le capot, juste devant le pare-brise."
+      },
+      "fiche": 66
+    },
+    {
+      "id": "66-qser",
+      "category": "QSER",
+      "question": "Quelle est la principale conséquence d'un dispositif de lave-glace défaillant ?",
+      "expectedAnswer": "Une mauvaise visibilité, car on ne peut plus nettoyer le pare-brise.",
+      "keyPoints": [
+        "visibilité",
+        "pare-brise"
+      ],
+      "fiche": 66
     }
   ],
-  "version": 2
+  "version": 3,
+  "fiches": [
+    {
+      "n": 1,
+      "verif": "01-vi",
+      "qser": "01-qser",
+      "secours": "01-secours"
+    },
+    {
+      "n": 2,
+      "verif": "02-ve",
+      "qser": "02-qser",
+      "secours": "02-secours"
+    },
+    {
+      "n": 3,
+      "verif": "03-vi",
+      "qser": "03-qser",
+      "secours": "03-secours"
+    },
+    {
+      "n": 4,
+      "verif": "04-ve",
+      "qser": "04-qser",
+      "secours": "04-secours"
+    },
+    {
+      "n": 5,
+      "verif": "05-vi",
+      "qser": "05-qser",
+      "secours": "05-secours"
+    },
+    {
+      "n": 6,
+      "verif": "06-ve",
+      "qser": "06-qser",
+      "secours": "06-secours"
+    },
+    {
+      "n": 7,
+      "verif": "07-vi",
+      "qser": "07-qser",
+      "secours": "07-secours"
+    },
+    {
+      "n": 8,
+      "verif": "08-ve",
+      "qser": "08-qser",
+      "secours": "08-secours"
+    },
+    {
+      "n": 9,
+      "verif": "09-vi",
+      "qser": "09-qser",
+      "secours": "09-secours"
+    },
+    {
+      "n": 10,
+      "verif": "10-vi",
+      "qser": "10-qser",
+      "secours": "10-secours"
+    },
+    {
+      "n": 11,
+      "verif": "11-vi",
+      "qser": "11-qser",
+      "secours": "11-secours"
+    },
+    {
+      "n": 12,
+      "verif": "12-ve",
+      "qser": "12-qser",
+      "secours": "12-secours"
+    },
+    {
+      "n": 13,
+      "verif": "13-vi",
+      "qser": "13-qser",
+      "secours": "13-secours"
+    },
+    {
+      "n": 14,
+      "verif": "14-ve",
+      "qser": "14-qser",
+      "secours": "14-secours"
+    },
+    {
+      "n": 15,
+      "verif": "15-vi",
+      "qser": "15-qser",
+      "secours": "15-secours"
+    },
+    {
+      "n": 16,
+      "verif": "16-ve",
+      "qser": "16-qser",
+      "secours": "16-secours"
+    },
+    {
+      "n": 17,
+      "verif": "17-vi",
+      "qser": "17-qser",
+      "secours": "17-secours"
+    },
+    {
+      "n": 18,
+      "verif": "18-ve",
+      "qser": "18-qser",
+      "secours": "18-secours"
+    },
+    {
+      "n": 19,
+      "verif": "19-vi",
+      "qser": "19-qser",
+      "secours": "19-secours"
+    },
+    {
+      "n": 20,
+      "verif": "20-ve",
+      "qser": "20-qser",
+      "secours": "08-secours"
+    },
+    {
+      "n": 21,
+      "verif": "21-vi",
+      "qser": "21-qser",
+      "secours": "21-secours"
+    },
+    {
+      "n": 22,
+      "verif": "22-ve",
+      "qser": "22-qser",
+      "secours": "22-secours"
+    },
+    {
+      "n": 23,
+      "verif": "23-vi",
+      "qser": "23-qser",
+      "secours": "23-secours"
+    },
+    {
+      "n": 24,
+      "verif": "24-ve",
+      "qser": "24-qser",
+      "secours": "24-secours"
+    },
+    {
+      "n": 25,
+      "verif": "25-vi",
+      "qser": "25-qser",
+      "secours": "13-secours"
+    },
+    {
+      "n": 26,
+      "verif": "26-ve",
+      "qser": "26-qser",
+      "secours": "19-secours"
+    },
+    {
+      "n": 27,
+      "verif": "27-vi",
+      "qser": "27-qser",
+      "secours": "27-secours"
+    },
+    {
+      "n": 28,
+      "verif": "28-ve",
+      "qser": "28-qser",
+      "secours": "28-secours"
+    },
+    {
+      "n": 29,
+      "verif": "29-vi",
+      "qser": "29-qser",
+      "secours": "29-secours"
+    },
+    {
+      "n": 30,
+      "verif": "30-ve",
+      "qser": "30-qser",
+      "secours": "30-secours"
+    },
+    {
+      "n": 31,
+      "verif": "31-vi",
+      "qser": "18-qser",
+      "secours": "02-secours"
+    },
+    {
+      "n": 32,
+      "verif": "32-ve",
+      "qser": "32-qser",
+      "secours": "07-secours"
+    },
+    {
+      "n": 33,
+      "verif": "33-vi",
+      "qser": "33-qser",
+      "secours": "04-secours"
+    },
+    {
+      "n": 34,
+      "verif": "34-ve",
+      "qser": "11-qser",
+      "secours": "09-secours"
+    },
+    {
+      "n": 35,
+      "verif": "35-vi",
+      "qser": "35-qser",
+      "secours": "35-secours"
+    },
+    {
+      "n": 36,
+      "verif": "36-ve",
+      "qser": "22-qser",
+      "secours": "36-secours"
+    },
+    {
+      "n": 37,
+      "verif": "37-vi",
+      "qser": "37-qser",
+      "secours": "14-secours"
+    },
+    {
+      "n": 38,
+      "verif": "38-ve",
+      "qser": "38-qser",
+      "secours": "01-secours"
+    },
+    {
+      "n": 39,
+      "verif": "39-vi",
+      "qser": "39-qser",
+      "secours": "03-secours"
+    },
+    {
+      "n": 40,
+      "verif": "40-ve",
+      "qser": "40-qser",
+      "secours": "15-secours"
+    },
+    {
+      "n": 41,
+      "verif": "41-vi",
+      "qser": "09-qser",
+      "secours": "41-secours"
+    },
+    {
+      "n": 42,
+      "verif": "42-ve",
+      "qser": "42-qser",
+      "secours": "42-secours"
+    },
+    {
+      "n": 43,
+      "verif": "43-vi",
+      "qser": "43-qser",
+      "secours": "43-secours"
+    },
+    {
+      "n": 44,
+      "verif": "44-ve",
+      "qser": "44-qser",
+      "secours": "44-secours"
+    },
+    {
+      "n": 45,
+      "verif": "45-vi",
+      "qser": "45-qser",
+      "secours": "16-secours"
+    },
+    {
+      "n": 46,
+      "verif": "46-ve",
+      "qser": "46-qser",
+      "secours": "27-secours"
+    },
+    {
+      "n": 47,
+      "verif": "47-vi",
+      "qser": "47-qser",
+      "secours": "47-secours"
+    },
+    {
+      "n": 48,
+      "verif": "48-ve",
+      "qser": "48-qser",
+      "secours": "48-secours"
+    },
+    {
+      "n": 49,
+      "verif": "49-vi",
+      "qser": "49-qser",
+      "secours": "30-secours"
+    },
+    {
+      "n": 50,
+      "verif": "02-ve",
+      "qser": "50-qser",
+      "secours": "24-secours"
+    },
+    {
+      "n": 51,
+      "verif": "51-vi",
+      "qser": "51-qser",
+      "secours": "21-secours"
+    },
+    {
+      "n": 52,
+      "verif": "52-ve",
+      "qser": "52-qser",
+      "secours": "28-secours"
+    },
+    {
+      "n": 53,
+      "verif": "53-vi",
+      "qser": "53-qser",
+      "secours": "48-secours"
+    },
+    {
+      "n": 54,
+      "verif": "54-ve",
+      "qser": "54-qser",
+      "secours": "17-secours"
+    },
+    {
+      "n": 55,
+      "verif": "25-vi",
+      "qser": "25-qser",
+      "secours": "12-secours"
+    },
+    {
+      "n": 56,
+      "verif": "56-ve",
+      "qser": "56-qser",
+      "secours": "29-secours"
+    },
+    {
+      "n": 57,
+      "verif": "57-vi",
+      "qser": "57-qser",
+      "secours": "10-secours"
+    },
+    {
+      "n": 58,
+      "verif": "58-ve",
+      "qser": "58-qser",
+      "secours": "22-secours"
+    },
+    {
+      "n": 59,
+      "verif": "59-vi",
+      "qser": "59-qser",
+      "secours": "11-secours"
+    },
+    {
+      "n": 60,
+      "verif": "60-ve",
+      "qser": "60-qser",
+      "secours": "36-secours"
+    },
+    {
+      "n": 61,
+      "verif": "61-vi",
+      "qser": "61-qser",
+      "secours": "05-secours"
+    },
+    {
+      "n": 62,
+      "verif": "60-ve",
+      "qser": "62-qser",
+      "secours": "41-secours"
+    },
+    {
+      "n": 63,
+      "verif": "63-vi",
+      "qser": "38-qser",
+      "secours": "47-secours"
+    },
+    {
+      "n": 64,
+      "verif": "64-ve",
+      "qser": "64-qser",
+      "secours": "42-secours"
+    },
+    {
+      "n": 65,
+      "verif": "01-vi",
+      "qser": "01-qser",
+      "secours": "01-secours"
+    },
+    {
+      "n": 66,
+      "verif": "66-ve",
+      "qser": "66-qser",
+      "secours": "44-secours"
+    },
+    {
+      "n": 67,
+      "verif": "03-vi",
+      "qser": "03-qser",
+      "secours": "03-secours"
+    },
+    {
+      "n": 68,
+      "verif": "04-ve",
+      "qser": "04-qser",
+      "secours": "04-secours"
+    },
+    {
+      "n": 69,
+      "verif": "05-vi",
+      "qser": "05-qser",
+      "secours": "05-secours"
+    },
+    {
+      "n": 70,
+      "verif": "08-ve",
+      "qser": "08-qser",
+      "secours": "08-secours"
+    },
+    {
+      "n": 71,
+      "verif": "07-vi",
+      "qser": "07-qser",
+      "secours": "07-secours"
+    },
+    {
+      "n": 72,
+      "verif": "12-ve",
+      "qser": "12-qser",
+      "secours": "12-secours"
+    },
+    {
+      "n": 73,
+      "verif": "13-vi",
+      "qser": "13-qser",
+      "secours": "13-secours"
+    },
+    {
+      "n": 74,
+      "verif": "14-ve",
+      "qser": "14-qser",
+      "secours": "14-secours"
+    },
+    {
+      "n": 75,
+      "verif": "15-vi",
+      "qser": "15-qser",
+      "secours": "15-secours"
+    },
+    {
+      "n": 76,
+      "verif": "18-ve",
+      "qser": "18-qser",
+      "secours": "18-secours"
+    },
+    {
+      "n": 77,
+      "verif": "17-vi",
+      "qser": "17-qser",
+      "secours": "17-secours"
+    },
+    {
+      "n": 78,
+      "verif": "20-ve",
+      "qser": "20-qser",
+      "secours": "08-secours"
+    },
+    {
+      "n": 79,
+      "verif": "21-vi",
+      "qser": "21-qser",
+      "secours": "21-secours"
+    },
+    {
+      "n": 80,
+      "verif": "22-ve",
+      "qser": "22-qser",
+      "secours": "22-secours"
+    },
+    {
+      "n": 81,
+      "verif": "25-vi",
+      "qser": "25-qser",
+      "secours": "13-secours"
+    },
+    {
+      "n": 82,
+      "verif": "26-ve",
+      "qser": "26-qser",
+      "secours": "19-secours"
+    },
+    {
+      "n": 83,
+      "verif": "27-vi",
+      "qser": "27-qser",
+      "secours": "27-secours"
+    },
+    {
+      "n": 84,
+      "verif": "32-ve",
+      "qser": "32-qser",
+      "secours": "07-secours"
+    },
+    {
+      "n": 85,
+      "verif": "31-vi",
+      "qser": "18-qser",
+      "secours": "02-secours"
+    },
+    {
+      "n": 86,
+      "verif": "38-ve",
+      "qser": "38-qser",
+      "secours": "01-secours"
+    },
+    {
+      "n": 87,
+      "verif": "37-vi",
+      "qser": "37-qser",
+      "secours": "14-secours"
+    },
+    {
+      "n": 88,
+      "verif": "42-ve",
+      "qser": "42-qser",
+      "secours": "42-secours"
+    },
+    {
+      "n": 89,
+      "verif": "39-vi",
+      "qser": "39-qser",
+      "secours": "03-secours"
+    },
+    {
+      "n": 90,
+      "verif": "46-ve",
+      "qser": "46-qser",
+      "secours": "27-secours"
+    },
+    {
+      "n": 91,
+      "verif": "43-vi",
+      "qser": "43-qser",
+      "secours": "43-secours"
+    },
+    {
+      "n": 92,
+      "verif": "52-ve",
+      "qser": "52-qser",
+      "secours": "28-secours"
+    },
+    {
+      "n": 93,
+      "verif": "49-vi",
+      "qser": "49-qser",
+      "secours": "30-secours"
+    },
+    {
+      "n": 94,
+      "verif": "54-ve",
+      "qser": "54-qser",
+      "secours": "17-secours"
+    },
+    {
+      "n": 95,
+      "verif": "51-vi",
+      "qser": "51-qser",
+      "secours": "21-secours"
+    },
+    {
+      "n": 96,
+      "verif": "56-ve",
+      "qser": "56-qser",
+      "secours": "29-secours"
+    },
+    {
+      "n": 97,
+      "verif": "59-vi",
+      "qser": "59-qser",
+      "secours": "11-secours"
+    },
+    {
+      "n": 98,
+      "verif": "58-ve",
+      "qser": "58-qser",
+      "secours": "22-secours"
+    },
+    {
+      "n": 99,
+      "verif": "63-vi",
+      "qser": "38-qser",
+      "secours": "47-secours"
+    },
+    {
+      "n": 100,
+      "verif": "66-ve",
+      "qser": "66-qser",
+      "secours": "44-secours"
+    }
+  ]
 }

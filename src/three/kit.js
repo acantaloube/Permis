@@ -432,6 +432,76 @@ export const ICONS = {
   oilCan(g, s) {
     ICONS.oil(g, s);
   },
+  /** Car seen from above with the front-left door open. */
+  door(g, s) {
+    g.beginPath();
+    g.moveTo(s * 0.38, s * 0.12);
+    g.lineTo(s * 0.62, s * 0.12);
+    g.quadraticCurveTo(s * 0.72, s * 0.12, s * 0.72, s * 0.24);
+    g.lineTo(s * 0.72, s * 0.8);
+    g.quadraticCurveTo(s * 0.72, s * 0.9, s * 0.62, s * 0.9);
+    g.lineTo(s * 0.38, s * 0.9);
+    g.quadraticCurveTo(s * 0.28, s * 0.9, s * 0.28, s * 0.8);
+    g.lineTo(s * 0.28, s * 0.62);
+    g.moveTo(s * 0.28, s * 0.4);
+    g.lineTo(s * 0.28, s * 0.24);
+    g.quadraticCurveTo(s * 0.28, s * 0.12, s * 0.38, s * 0.12);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(s * 0.28, s * 0.4);
+    g.lineTo(s * 0.1, s * 0.56);
+    g.stroke();
+  },
+  /** Tyre cross-section with an exclamation mark (low tyre pressure). */
+  tpms(g, s) {
+    g.beginPath();
+    g.moveTo(s * 0.2, s * 0.2);
+    g.quadraticCurveTo(s * 0.1, s * 0.5, s * 0.22, s * 0.74);
+    g.lineTo(s * 0.78, s * 0.74);
+    g.quadraticCurveTo(s * 0.9, s * 0.5, s * 0.8, s * 0.2);
+    g.stroke();
+    g.beginPath();
+    [0.3, 0.43, 0.57, 0.7].forEach((x) => {
+      g.moveTo(s * x, s * 0.74);
+      g.lineTo(s * x, s * 0.84);
+    });
+    g.stroke();
+    g.font = `800 ${s * 0.4}px ${FONT}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('!', s * 0.5, s * 0.47);
+  },
+  /** Cruise control: speedometer with an arrow. */
+  cruise(g, s) {
+    g.beginPath();
+    g.arc(s * 0.5, s * 0.58, s * 0.3, Math.PI * 0.9, Math.PI * 2.1);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(s * 0.5, s * 0.58);
+    g.lineTo(s * 0.68, s * 0.4);
+    g.stroke();
+    g.beginPath();
+    g.arc(s * 0.5, s * 0.58, s * 0.06, 0, Math.PI * 2);
+    g.fill();
+  },
+  /** Passenger airbag OFF. */
+  airbagOff(g, s) {
+    g.beginPath();
+    g.arc(s * 0.3, s * 0.24, s * 0.08, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.moveTo(s * 0.26, s * 0.36);
+    g.lineTo(s * 0.3, s * 0.62);
+    g.lineTo(s * 0.48, s * 0.62);
+    g.stroke();
+    g.beginPath();
+    g.arc(s * 0.66, s * 0.36, s * 0.16, 0, Math.PI * 2);
+    g.stroke();
+    g.font = `800 ${s * 0.2}px ${FONT}`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('OFF', s * 0.5, s * 0.84);
+  },
 };
 
 export function plateTex(text = 'AB-123-CD') {

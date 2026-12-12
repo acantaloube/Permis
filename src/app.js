@@ -1,7 +1,7 @@
 /**
  * Révision Permis B — app controller.
  * Practice mode: a freshly shuffled deck (crypto RNG) every session / filter change.
- * Exam mode: one "fiche" = a verification (VI/VE) + its linked road-safety question + a first-aid question.
+ * Exam mode: one of the 100 official "fiches" = a verification (VI/VE) + its linked road-safety question + a first-aid question.
  */
 import { shuffle, pick } from './deck.js';
 import { gradeAnswer, MAX_ANSWER } from './grading.js';
@@ -60,6 +60,7 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 
 const app = {
   bank: [],
+  fiches: [],
   byId: new Map(),
   mode: 'practice',
   filter: 'all',
@@ -136,11 +137,8 @@ function newDeck({ first } = {}) {
 }
 
 function startExam() {
-  const verifs = app.bank.filter((q) => q.category === 'VI' || q.category === 'VE');
-  const v = pick(verifs);
-  const linked = app.bank.find((q) => q.category === 'QSER' && q.fiche === v.fiche);
-  const sec = pick(app.bank.filter((q) => q.category === 'secours'));
-  app.exam = { ids: [v.id, linked?.id, sec.id].filter(Boolean), index: 0, results: [] };
+  const f = pick(app.fiches);
+  app.exam = { fiche: f.n, ids: [f.verif, f.qser, f.secours].filter((id) => app.byId.has(id)), index: 0, results: [] };
 }
 
 // ------------------------------------------------------------------ chrome
@@ -175,7 +173,7 @@ function render() {
     if (!app.exam) startExam();
     if (app.exam.index >= app.exam.ids.length) return renderExamResult();
     const q = app.byId.get(app.exam.ids[app.exam.index]);
-    return renderQuestion(q, { counter: `Question ${app.exam.index + 1} / ${app.exam.ids.length}`, header: examStepper() });
+    return renderQuestion(q, { counter: `Fiche ${app.exam.fiche} · ${app.exam.index + 1} / ${app.exam.ids.length}`, header: examStepper() });
   }
   if (!app.deck.length) return renderEmpty();
   if (app.index >= app.deck.length) return renderSummary();
@@ -306,7 +304,8 @@ function renderActions() {
 
 function linkedQuestion(q) {
   if (app.mode !== 'practice' || (q.category !== 'VI' && q.category !== 'VE')) return null;
-  const l = app.bank.find((x) => x.category === 'QSER' && x.fiche === q.fiche);
+  const f = app.fiches.find((x) => x.verif === q.id);
+  const l = f && app.byId.get(f.qser);
   if (!l || app.deck[app.index + 1] === l.id) return null;
   return l;
 }
@@ -355,6 +354,7 @@ async function setupScene(a) {
     v.attach(slot);
     const def = await v.show(a.q.interaction.scene);
     if (app.attempt !== a || !def) return;
+    if (a.q.interaction.init) Object.assign(def.state, a.q.interaction.init);
     slot.classList.add('ready');
     if (a.kind === 'place') onDrag(def.state);
   } catch (err) {
@@ -378,6 +378,7 @@ function completedTargets(a) {
 function canAct(partId) {
   const a = app.attempt;
   if (!a || a.done || a.kind !== '3d') return true;
+  if (steps(a)[a.step]?.targets.includes(partId) && !a.checked.has(partId)) return true;
   return !(completedTargets(a).has(partId) || a.checked.has(partId));
 }
 
@@ -423,7 +424,7 @@ function onPick({ partId, part, message, state }) {
     return;
   }
   const st = steps(a)[a.step];
-  if (completedTargets(a).has(partId) || a.checked.has(partId)) {
+  if (a.checked.has(partId) || (completedTargets(a).has(partId) && !st.targets.includes(partId))) {
     viewer.showTip(partId, `${part.label} · déjà fait`, 'info');
     return;
   }
@@ -545,7 +546,9 @@ function reveal() {
     .slice(a.step)
     .flatMap((s, i) => (i === 0 ? s.targets.filter((t) => !a.checked.has(t)) : s.targets));
   remaining.forEach((id) => viewer.setHighlight(id, 'reveal'));
-  viewer.focus(remaining);
+  // When any one part is accepted, frame the first one rather than all of them
+  const cur = steps(a)[a.step];
+  viewer.focus(cur && !cur.all && steps(a).length === 1 ? remaining.slice(0, 1) : remaining);
   const first = viewer.def.parts[remaining[0]];
   if (first) viewer.showTip(remaining[0], first.label, 'correct', 4500);
   finish(a, { status: 'error', revealed: true });
@@ -720,7 +723,7 @@ function renderExamResult() {
   stage.innerHTML = `
     ${examStepper()}
     <article class="card enter summary">
-      <span class="tag">Examen blanc — vérifications</span>
+      <span class="tag">Examen blanc — fiche n° ${ex.fiche}</span>
       <div class="summary-score"><span class="summary-big">${pts}</span><span class="summary-of">/ ${ex.ids.length}<br>points</span></div>
       <p class="summary-verdict">${verdict}</p>
       <ul class="exam-list">${ex.ids
@@ -854,6 +857,7 @@ async function init() {
     const res = await fetch('data/questions.json', { cache: 'no-cache' });
     const data = await res.json();
     app.bank = data.questions;
+    app.fiches = data.fiches || [];
   } catch (err) {
     console.error(err);
     stage.innerHTML = `<article class="card card-center"><h1 class="question">Impossible de charger les questions</h1><p class="muted">Vérifiez votre connexion puis rechargez la page.</p></article>`;
