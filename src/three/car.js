@@ -58,18 +58,6 @@ function fenderShape() {
   return s;
 }
 
-/** Rear quarter: the part of the body beside the boot opening. */
-function quarterShape() {
-  const s = new THREE.Shape();
-  s.moveTo(-2.095, BOOT_FLOOR);
-  s.lineTo(-2.08, 0.9);
-  s.quadraticCurveTo(-2.06, 1.0, -1.92, 1.0);
-  s.lineTo(BOOT_FRONT, 0.99);
-  s.lineTo(BOOT_FRONT, BOOT_FLOOR);
-  s.lineTo(-2.095, BOOT_FLOOR);
-  return s;
-}
-
 function greenhouseShape() {
   const s = new THREE.Shape();
   s.moveTo(-1.95, 0.98);
@@ -154,18 +142,22 @@ export function createCar({ bay = false, boot = false } = {}) {
   const trimMat = std(C.trim, { roughness: 0.6 });
   const glassMat = std(C.glass, { roughness: 0.12, metalness: 0.35 });
   const refs = {
-    tires: {}, twi: {}, indicators: {}, plates: {}, headlights: {}, lowBeams: {}, highBeams: {}, drls: {},
+    tires: {}, twi: {}, indicators: {}, plates: {}, headlights: {}, lowBeams: {}, highBeams: {}, positions: {}, drls: {},
     tails: {}, mirrors: {}, reflectors: {}, lamps: {},
   };
 
-  root.add(extrude(bodyShape({ bay, boot }), HALF_W * 2, 0.07, 0.05, bodyMat));
   if (boot) {
-    const quarterW = HALF_W - BOOT_HALF;
+    // Sides keep the full body shape; only the middle is hollowed out for the boot.
+    // The middle overlaps the sides a little so their rounded edges never show a groove.
+    const sideW = HALF_W - BOOT_HALF;
     for (const side of [1, -1]) {
-      const q = extrude(quarterShape(), quarterW, 0.02, 0.05, bodyMat);
-      q.position.z = side * (BOOT_HALF + quarterW / 2);
-      root.add(q);
+      const strip = extrude(bodyShape(), sideW, 0.07, 0.05, bodyMat);
+      strip.position.z = side * (HALF_W - sideW / 2);
+      root.add(strip);
     }
+    root.add(extrude(bodyShape({ boot: true }), (BOOT_HALF + 0.1) * 2, 0.02, 0.05, bodyMat));
+  } else {
+    root.add(extrude(bodyShape({ bay }), HALF_W * 2, 0.07, 0.05, bodyMat));
   }
   if (bay) {
     for (const side of [1, -1]) {
@@ -195,14 +187,19 @@ export function createCar({ bay = false, boot = false } = {}) {
   // Front: headlights, indicators, grille, plate
   for (const side of [1, -1]) {
     const key = side > 0 ? 'R' : 'L';
-    // Headlight unit: housing + dipped beam (outer) + main beam (inner) + DRL / position strip
+    // Headlight unit: housing + dipped beam (outer) + main beam (inner) + position light strip
     const hl = group(root, [2.06, 0.765, side * 0.55]);
     add(hl, rbox(0.08, 0.11, 0.36, 0.035), std(0x3a3f46, { roughness: 0.3, metalness: 0.3 }));
     const lamp = (color = 0xf2f5f7) => unique(std(color, { roughness: 0.12, metalness: 0.25, emissive: 0xffffff, emissiveIntensity: 0.04 }));
     refs.lowBeams[key] = add(hl, new THREE.CylinderGeometry(0.038, 0.038, 0.03, 32), lamp(), [0.03, 0.01, side * 0.09], [0, 0, Math.PI / 2]);
     refs.highBeams[key] = add(hl, new THREE.CylinderGeometry(0.032, 0.032, 0.03, 32), lamp(), [0.03, 0.01, -side * 0.06], [0, 0, Math.PI / 2]);
-    refs.drls[key] = add(hl, rbox(0.03, 0.014, 0.3, 0.006), lamp(0xffffff), [0.032, -0.042, 0]);
+    refs.positions[key] = add(hl, rbox(0.03, 0.014, 0.3, 0.006), lamp(0xffffff), [0.032, -0.042, 0]);
     refs.headlights[key] = hl;
+
+    // LED daytime running light: a long white light bar in a black bezel, low on the bumper corner
+    const drl = group(root, [2.1, 0.5, side * 0.6]);
+    add(drl, rbox(0.04, 0.07, 0.28, 0.022), std(0x15171a, { roughness: 0.35, metalness: 0.2 }));
+    refs.drls[key] = add(drl, rbox(0.03, 0.032, 0.25, 0.014), unique(std(0xbfc5cc, { roughness: 0.1, metalness: 0.1, emissive: 0xffffff, emissiveIntensity: 0.1 })), [0.014, 0.002, 0]);
     const indMat = unique(std(0xffb340, { roughness: 0.25, emissive: C.amber, emissiveIntensity: 0.02 }));
     refs.indicators['F' + key] = add(root, rbox(0.06, 0.045, 0.13, 0.018), indMat, [2.1, 0.66, side * 0.7]);
     const repMat = unique(std(0xffb340, { roughness: 0.25, emissive: C.amber, emissiveIntensity: 0.02 }));

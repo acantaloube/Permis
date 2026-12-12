@@ -86,8 +86,10 @@ export default function build() {
     lowBeamR: { label: 'Feu de croisement droit', objects: [T.lowBeams.R] },
     highBeamL: { label: 'Feu de route gauche', objects: [T.highBeams.L] },
     highBeamR: { label: 'Feu de route droit', objects: [T.highBeams.R] },
-    drlL: { label: 'Feu de position / feu diurne avant gauche', objects: [T.drls.L] },
-    drlR: { label: 'Feu de position / feu diurne avant droit', objects: [T.drls.R] },
+    posL: { label: 'Feu de position avant gauche', objects: [T.positions.L] },
+    posR: { label: 'Feu de position avant droit', objects: [T.positions.R] },
+    drlL: { label: 'Feu diurne à LED gauche', objects: [T.drls.L] },
+    drlR: { label: 'Feu diurne à LED droit', objects: [T.drls.R] },
     tailL: { label: 'Feu arrière gauche (position et stop)', objects: [T.tails.L] },
     tailR: { label: 'Feu arrière droit (position et stop)', objects: [T.tails.R] },
     stop3: { label: 'Troisième feu stop', objects: [T.lamps.stop3] },
@@ -143,7 +145,7 @@ export default function build() {
     indSR: [0.3, 0.3, 1], indSL: [0.3, 0.3, -1],
     headlightL: [F, 0.3, -0.5], headlightR: [F, 0.3, 0.5], tailL: [R, 0.3, -0.5], tailR: [R, 0.3, 0.5],
     lowBeamL: [F, 0.3, -0.5], lowBeamR: [F, 0.3, 0.5], highBeamL: [F, 0.3, -0.5], highBeamR: [F, 0.3, 0.5],
-    drlL: [F, 0.3, -0.5], drlR: [F, 0.3, 0.5],
+    posL: [F, 0.3, -0.5], posR: [F, 0.3, 0.5], drlL: [F, 0.2, -0.5], drlR: [F, 0.2, 0.5],
     stop3: [R, 0.5, 0.2], rearFog: [R, 0.25, -0.4], reverse: [R, 0.25, 0.4], plateLight: [R, 0.3, 0.2],
     reflectorL: [R, 0.25, -0.5], reflectorR: [R, 0.25, 0.5],
     mirrorL: [0.6, 0.4, -1], mirrorR: [0.6, 0.4, 1],
@@ -166,7 +168,7 @@ export default function build() {
   }
 
   // Lamps: a click switches them on, to check that they work
-  const lampIds = ['lowBeamL', 'lowBeamR', 'highBeamL', 'highBeamR', 'drlL', 'drlR', 'tailL', 'tailR', 'stop3', 'rearFog', 'reverse', 'plateLight'];
+  const lampIds = ['lowBeamL', 'lowBeamR', 'highBeamL', 'highBeamR', 'posL', 'posR', 'drlL', 'drlR', 'tailL', 'tailR', 'stop3', 'rearFog', 'reverse', 'plateLight'];
   const lampColor = (id) => (/^(tail|stop3|rearFog)/.test(id) ? 0xff2020 : 0xffffff);
   const lampMats = {};
   for (const id of lampIds) {
@@ -213,7 +215,7 @@ export default function build() {
       for (const id of indicatorIds) {
         glow(indicatorMats[id], state.blinking.has(id) && on ? 2.4 : 0.02, C.amber);
       }
-      for (const id of lampIds) glow(lampMats[id], state.lit.has(id) ? 2.2 : 0.04, lampColor(id));
+      for (const id of lampIds) glow(lampMats[id], state.lit.has(id) ? 2.2 : /^drl/.test(id) ? 0.1 : 0.04, lampColor(id));
       const k = state.snap ? 1 : Math.min(1, dt * 6);
       state.snap = false;
       const gate = T.tailgate;
