@@ -6,8 +6,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const COLORS = {
-  body: 0xe8e4dd,
-  bodyShade: 0xd6d0c6,
+  body: 0x4f6378,
+  bodyShade: 0x40516a,
   glass: 0x2a333d,
   trim: 0x2c3036,
   trimSoft: 0x454a52,

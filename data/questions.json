@@ -1462,8 +1462,8 @@
         "steps": [
           {
             "targets": [
-              "drlL",
-              "drlR",
+              "posL",
+              "posR",
               "tailL",
               "tailR"
             ],
@@ -1471,7 +1471,7 @@
             "prompt": "Allumez les feux de position avant et arrière"
           }
         ],
-        "hint": "À l'avant : la bande lumineuse en bas de chaque bloc optique. À l'arrière : les feux rouges des deux coins."
+        "hint": "À l'avant : la fine bande lumineuse en bas de chaque bloc optique. À l'arrière : les feux rouges des deux coins."
       },
       "fiche": 30
     },
@@ -2315,7 +2315,7 @@
             "prompt": "Allumez chaque feu diurne pour le contrôler"
           }
         ],
-        "hint": "Les feux diurnes sont les bandes lumineuses en bas des blocs optiques avant."
+        "hint": "Ce sont les deux barres de LED blanches en bas du pare-chocs avant, aux deux coins."
       },
       "fiche": 52
     },
