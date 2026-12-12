@@ -211,24 +211,24 @@ export default function build() {
   const tempGauge = add(root, new THREE.PlaneGeometry(0.04, 0.1), selfLit(barGauge('temp'), 0.85), [0.5675, 0.985, -0.5658], FACE, { cast: false });
 
   const lightDefs = [
-    ['oilLight', "Voyant de pression d'huile moteur", 'oil', '#ff3b30', -0.4, 1.03],
-    ['batteryLight', 'Voyant de charge de la batterie', 'battery', '#ff3b30', -0.37, 1.03],
-    ['engineLight', "Voyant d'anomalie moteur", 'engine', '#ffb020', -0.34, 1.03],
-    ['rearDefrostLight', 'Témoin de dégivrage de la lunette arrière', 'rearDefrost', '#ffb020', -0.4, 0.995],
-    ['brakeLight', 'Voyant de frein / frein de stationnement', 'brake', '#ff3b30', -0.37, 0.995],
-    ['seatbeltLight', 'Témoin de ceinture non bouclée', 'seatbelt', '#ff3b30', -0.34, 0.995],
-    ['indicatorLight', 'Témoin des clignotants', 'indicators', '#30d158', -0.4, 0.96],
-    ['highBeamLight', 'Témoin des feux de route', 'highBeam', '#3b82f6', -0.37, 0.96],
-    ['fogLight', 'Témoin du feu de brouillard arrière', 'rearFog', '#ffb020', -0.34, 0.96],
-    ['coolantTempLight', 'Voyant de température trop élevée du liquide de refroidissement', 'temp', '#ff3b30', -0.4, 0.925],
-    ['doorLight', "Voyant de portière mal fermée", 'door', '#ff3b30', -0.37, 0.925],
-    ['tpmsLight', 'Voyant de baisse de pression des pneumatiques', 'tpms', '#ffb020', -0.34, 0.925],
+    ['oilLight', "Voyant de pression d'huile moteur", 'oil', '#ff3b30', -0.4, 1.05],
+    ['batteryLight', 'Voyant de charge de la batterie', 'battery', '#ff3b30', -0.37, 1.05],
+    ['engineLight', "Voyant d'anomalie moteur", 'engine', '#ffb020', -0.34, 1.05],
+    ['rearDefrostLight', 'Témoin de dégivrage de la lunette arrière', 'rearDefrost', '#ffb020', -0.4, 1.022],
+    ['brakeLight', 'Voyant de frein / frein de stationnement', 'brake', '#ff3b30', -0.37, 1.022],
+    ['seatbeltLight', 'Témoin de ceinture non bouclée', 'seatbelt', '#ff3b30', -0.34, 1.022],
+    ['indicatorLight', 'Témoin des clignotants', 'indicators', '#30d158', -0.4, 0.994],
+    ['highBeamLight', 'Témoin des feux de route', 'highBeam', '#3b82f6', -0.37, 0.994],
+    ['fogLight', 'Témoin du feu de brouillard arrière', 'rearFog', '#ffb020', -0.34, 0.994],
+    ['coolantTempLight', 'Voyant de température trop élevée du liquide de refroidissement', 'temp', '#ff3b30', -0.4, 0.966],
+    ['doorLight', "Voyant de portière mal fermée", 'door', '#ff3b30', -0.37, 0.966],
+    ['tpmsLight', 'Voyant de baisse de pression des pneumatiques', 'tpms', '#ffb020', -0.34, 0.966],
   ];
   const lights = {};
   for (const [id, label, icon, color, z, y] of lightDefs) {
     const tex = iconTex(icon, { size: 96, pad: 0.08 });
     const mat = unique(std(0x0b0d10, { emissive: color, emissiveMap: tex, emissiveIntensity: 0.05, roughness: 0.4 }));
-    const mesh = add(root, new THREE.PlaneGeometry(0.024, 0.024), mat, [0.5675, y, z], FACE, { cast: false });
+    const mesh = add(root, new THREE.PlaneGeometry(0.021, 0.021), mat, [0.5675, y, z], FACE, { cast: false });
     lights[id] = { label, mesh, mat, color };
   }
 
