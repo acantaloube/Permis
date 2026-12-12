@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import { std, ground, rbox, add, group, glow, noPick, COLORS as C } from '../kit.js';
-import { createCar } from '../car.js';
+import { createCar, CAR_REAR } from '../car.js';
 
-const CAR_REAR = -2.17; // x of the rear bumper (car at x = 0, driving towards +X)
 const LANE_Z = 1.75;
 
 /** Broken-down car on a road; the warning triangle can be dragged along the lane. */

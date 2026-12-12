@@ -116,7 +116,7 @@ export default function build() {
     fuelCap: { label: 'Bouchon du réservoir de carburant', objects: [T.fuelCap], message: 'Bouchon bien vissé' },
     tailgate: {
       label: 'Hayon (coffre)',
-      objects: [T.tailgate.children[0]],
+      objects: [T.tailgatePanel],
       action: (s) => {
         s.trunkOpen = !s.trunkOpen;
         s.trunkChecked = false;
@@ -124,8 +124,8 @@ export default function build() {
       },
     },
     tailgateHandle: {
-      label: 'Poignée du hayon',
-      objects: [T.tailgate.children[1]],
+      label: 'Bouton d’ouverture du hayon',
+      objects: [T.tailgateHandle],
       action: (s) => {
         if (s.trunkOpen) return "Le coffre est ouvert : refermez-le d'abord";
         s.trunkChecked = true;
@@ -219,7 +219,7 @@ export default function build() {
       const k = state.snap ? 1 : Math.min(1, dt * 6);
       state.snap = false;
       const gate = T.tailgate;
-      gate.rotation.z += ((state.trunkOpen ? -2.75 : 0) - gate.rotation.z) * k;
+      gate.rotation.z += ((state.trunkOpen ? -1.25 : 0) - gate.rotation.z) * k;
       T.fuelFlap.rotation.y += ((state.fuelOpen ? 1.6 : 0) - T.fuelFlap.rotation.y) * k;
     },
   };
