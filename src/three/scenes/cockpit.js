@@ -258,19 +258,19 @@ export default function build() {
   add(lightStalk, new THREE.CylinderGeometry(0.0135, 0.0135, 0.012, 16), std(0x9aa1a9), [-0.155, 0, 0], [0, 0, Math.PI / 2]);
 
   // Cruise control / speed limiter stalk: lower left, angled down so its tip
-  // shows past the rim at about 8 o'clock, as seen from the driver's seat.
-  const cruiseStalk = group(w, [-0.05, -0.05, -0.08], [0, 0, 0.55]);
+  // shows past the rim between 8 and 9 o'clock, as seen from the driver's seat.
+  const cruiseStalk = group(w, [-0.05, -0.03, -0.08], [0, 0, 0.33]);
   add(cruiseStalk, new THREE.CylinderGeometry(0.007, 0.009, 0.19, 12), M.dark, [-0.095, 0, 0], [0, 0, Math.PI / 2]);
   add(cruiseStalk, new THREE.CylinderGeometry(0.015, 0.015, 0.045, 18), std(0x8a9099, { roughness: 0.45 }), [-0.21, 0, 0], [0, 0, Math.PI / 2]);
   add(cruiseStalk, new THREE.CircleGeometry(0.0145, 24), selfLit(iconTex('cruise', { fg: '#ffffff', bg: '#2a2d32', pad: 0.12 }), 0.3), [-0.2331, 0, 0], [0, -Math.PI / 2, 0], { cast: false });
   // same icon on the side facing the driver
   add(cruiseStalk, new THREE.PlaneGeometry(0.03, 0.022), selfLit(iconTex('cruise', { fg: '#ffffff', bg: '#2a2d32', pad: 0.12 }), 0.3), [-0.21, 0, 0.0155], [0, 0, 0], { cast: false });
 
-  // Steering wheel adjustment lever, under the column; long enough for its
-  // handle to show through the lower-left opening of the wheel.
-  const steerLever = group(w, [0, -0.072, -0.15]);
-  add(steerLever, rbox(0.15, 0.016, 0.03, 0.006), std(0x2a2d31, { roughness: 0.55 }), [-0.06, 0, 0], [0, 0, 0.45]);
-  add(steerLever, rbox(0.05, 0.028, 0.05, 0.011), std(0x8a9099, { roughness: 0.45 }), [-0.127, -0.035, 0], [0, 0, 0.45]);
+  // Steering wheel adjustment lever, under the column; its handle drops into
+  // the lower opening of the wheel, next to the bottom spoke.
+  const steerLever = group(w, [0, -0.085, -0.15]);
+  add(steerLever, rbox(0.1, 0.016, 0.03, 0.006), std(0x2a2d31, { roughness: 0.55 }), [-0.035, -0.02, 0], [0, 0, 0.75]);
+  add(steerLever, rbox(0.05, 0.028, 0.05, 0.011), std(0x8a9099, { roughness: 0.45 }), [-0.072, -0.053, 0], [0, 0, 0.75]);
 
   // ---------- Lower-left controls: headlight leveler + dash dimmer ----------
   const leveler = group(root);
